@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Fun things to do with the kids — GitHub</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #faf6ef;
+        --surface: #ffffff;
+        --ink: #22302a;
+        --ink-soft: #5a6a62;
+        --line: #e3ddd0;
+        --accent: #1f7a4d;
+        --accent-ink: #ffffff;
+        --sun: #b96a00;
+        --sun-bg: #fdf0da;
+        --chip-bg: #eef3ec;
+        --new-bg: #e7f4ec;
+        --shadow: 0 1px 3px rgba(34, 48, 42, .10), 0 6px 18px rgba(34, 48, 42, .07);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141a17;
+          --surface: #1e2622;
+          --ink: #e8ede9;
+          --ink-soft: #a7b5ac;
+          --line: #333f39;
+          --accent: #3fae74;
+          --accent-ink: #0e1a13;
+          --sun: #f0b35c;
+          --sun-bg: #3a2d16;
+          --chip-bg: #28322c;
+          --new-bg: #1d3327;
+          --shadow: 0 1px 3px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.45;
+      }
+      main { max-width: 1060px; margin: 0 auto; padding: 14px 14px 90px; }
+
+      /* What's new strip */
+      .whats-new {
+        background: var(--new-bg);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 12px 14px;
+        font-size: .92rem;
+      }
+      .whats-new strong { display: block; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px; color: var(--accent); }
+      .whats-new p { margin: 0 0 4px; }
+      .whats-new p:last-child { margin-bottom: 0; color: var(--ink-soft); font-size: .86rem; }
+
+      /* Toggle */
+      .toggle-wrap { position: sticky; top: 0; z-index: 20; padding: 12px 0 10px; background: var(--bg); }
+      .toggle {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+        background: var(--chip-bg); border: 1px solid var(--line);
+        border-radius: 999px; padding: 4px;
+      }
+      .toggle button {
+        appearance: none; border: 0; background: transparent; color: var(--ink);
+        font: inherit; font-weight: 600; font-size: .98rem;
+        min-height: 44px; border-radius: 999px; cursor: pointer; padding: 8px 6px;
+      }
+      .toggle button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+      .toggle .count { font-weight: 500; opacity: .75; font-size: .88em; }
+
+      .list-note { color: var(--ink-soft); font-size: .9rem; margin: 2px 2px 12px; }
+
+      /* Cards */
+      .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+      @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 980px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
+      .card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+        display: flex; flex-direction: column;
+      }
+      .card img { width: 100%; height: 168px; object-fit: cover; display: block; }
+      .card-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+      .card h3 { margin: 0; font-size: 1.12rem; line-height: 1.25; }
+      .meta { display: flex; flex-wrap: wrap; gap: 6px; }
+      .chip {
+        background: var(--chip-bg); border-radius: 999px; padding: 3px 9px;
+        font-size: .8rem; font-weight: 600; white-space: nowrap;
+      }
+      .chip.dates { background: var(--sun-bg); color: var(--sun); }
+      .chip.keen-chip { background: var(--accent); color: var(--accent-ink); }
+      .chip.new-chip { background: var(--sun-bg); color: var(--sun); }
+      .card p { margin: 0; font-size: .93rem; }
+      .card .tip { color: var(--ink-soft); font-size: .86rem; }
+      .card .spacer { flex: 1; }
+      .more-info {
+        display: inline-flex; align-items: center; gap: 6px;
+        color: var(--accent); font-weight: 700; text-decoration: none;
+        min-height: 40px; padding: 6px 2px; font-size: .95rem;
+      }
+      .more-info:hover { text-decoration: underline; }
+
+      /* Triage buttons */
+      .triage { display: flex; gap: 6px; border-top: 1px solid var(--line); padding-top: 10px; }
+      .triage button {
+        flex: 1; appearance: none; cursor: pointer; font: inherit; font-size: .85rem; font-weight: 600;
+        min-height: 40px; border-radius: 9px; border: 1px solid var(--line);
+        background: var(--surface); color: var(--ink); padding: 6px 2px;
+      }
+      .triage button.on-keen { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .triage button:active { transform: translateY(1px); }
+
+      /* Done section */
+      #done-section { margin-top: 34px; }
+      #done-section h2 { font-size: 1.05rem; margin: 0 0 4px; }
+      #done-section .list-note { margin-bottom: 12px; }
+      #done-section .card { opacity: .72; }
+      #done-section img { filter: saturate(.55); }
+
+      .empty { color: var(--ink-soft); padding: 22px 4px; font-size: .95rem; }
+
+      footer { margin-top: 36px; color: var(--ink-soft); font-size: .85rem; border-top: 1px solid var(--line); padding-top: 12px; }
+      footer p { margin: 0 0 6px; }
+
+      /* Back to top */
+      #to-top {
+        position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 30;
+        width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line);
+        background: var(--accent); color: var(--accent-ink); font-size: 1.25rem; cursor: pointer;
+        box-shadow: var(--shadow); display: none; align-items: center; justify-content: center;
+      }
+      #to-top.show { display: flex; }
+
+      /* Undo toast */
+      #toast {
+        position: fixed; left: 50%; transform: translateX(-50%);
+        bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 40;
+        background: var(--ink); color: var(--bg); border-radius: 999px;
+        padding: 8px 8px 8px 16px; display: none; align-items: center; gap: 10px;
+        font-size: .92rem; box-shadow: var(--shadow); max-width: calc(100vw - 24px);
+      }
+      #toast.show { display: flex; }
+      #toast button {
+        appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 700;
+        background: var(--accent); color: var(--accent-ink); border-radius: 999px;
+        min-height: 36px; padding: 6px 14px;
+      }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <main id="top">
+      <section class="whats-new" aria-label="What's new">
+        <strong>What's new · Wed 2 Dec 2026</strong>
+        <p>Added: Gunyama Park pool (the one with the slide), Sydney Observatory for the space fan, and 7 one-off events — two dinosaur shows, the LEGO Christmas tree with a free Emma Memma show, The Wiggles, a spy exhibition, the Sea Museum's summer program and a Minecraft experience at Luna Park.</p>
+        <p>The list is checked every 2nd day for new events until the end of January. Events drop off this page on their own once they've finished.</p>
+      </section>
+
+      <div class="toggle-wrap">
+        <div class="toggle" role="group" aria-label="Switch between events and places that are always there">
+          <button type="button" id="btn-events" aria-pressed="true">Events &amp; coming up <span class="count" id="count-events"></span></button>
+          <button type="button" id="btn-always" aria-pressed="false">Always there <span class="count" id="count-always"></span></button>
+        </div>
+      </div>
+
+      <section id="view-events">
+        <p class="list-note">One-off and seasonal things, soonest to finish first. Tap <strong>Keen</strong> to pin a favourite to the top, <strong>Done</strong> once you've been, or <strong>Not for us</strong> to take it off the list.</p>
+        <div class="grid" id="grid-events"></div>
+        <p class="empty" id="empty-events" hidden>Nothing left here — everything's been done or removed.</p>
+      </section>
+
+      <section id="view-always" hidden>
+        <p class="list-note">Places that are there whenever you are, closest drive first. Costs are for 2 adults + the kids (almost 5 and almost 2); drive times are approximate from Alexandria.</p>
+        <div class="grid" id="grid-always"></div>
+        <p class="empty" id="empty-always" hidden>Nothing left here — everything's been done or removed.</p>
+      </section>
+
+      <section id="done-section" hidden>
+        <h2>Been &amp; done</h2>
+        <p class="list-note">Things you've ticked off. Tap Done again on a card to move it back.</p>
+        <div class="grid" id="grid-done"></div>
+      </section>
+
+      <footer>
+        <p>Prices and details checked 2 December 2026 — check the linked page before you go, as times and prices change. Ferry trips are Opal fare; drive times are off-peak estimates from Alexandria, Sydney.</p>
+        <p>Not on the list on purpose: SEA LIFE Aquarium and Taronga Zoo (you know those), and Powerhouse Museum Ultimo, which is closed for renovation.</p>
+      </footer>
+    </main>
+
+    <button type="button" id="to-top" aria-label="Back to top">↑</button>
+    <div id="toast" role="status"><span id="toast-text"></span><button type="button" id="toast-undo">Undo</button></div>
+
+    <script>
+      "use strict";
+
+      var EVENTS = [
+        {
+          id: "wiggles", name: "The Wiggles — Sparkle! Big Show",
+          img: "DATAIMG:01", alt: "The Wiggles performing live on an arena stage with Dorothy the Dinosaur and confetti falling",
+          place: "Afterpay Arena, Sydney Olympic Park", drive: "~25 min drive",
+          start: "2026-12-19", end: "2026-12-19", datesLabel: "Sat 19 Dec only",
+          cost: "Tickets via Ticketek",
+          desc: "All eight Wiggles on stage with Dorothy, Wags, Henry and Captain Feathersword — big singalong arena show built for exactly this age.",
+          tip: "Three shows: 10am, 1:30pm and 4:30pm. Listed as selling quick, so don't sit on it.",
+          url: "https://thewiggles.com/pages/the-wiggles-sparkle-big-show"
+        },
+        {
+          id: "lego-tree", name: "The Merry LEGO Tree + Emma Memma",
+          img: "DATAIMG:02", alt: "A Christmas tree built entirely from LEGO bricks outside Westfield Sydney",
+          place: "Pitt Street Mall, Sydney CBD", drive: "~12 min drive",
+          start: "2026-11-28", end: "2026-12-26", datesLabel: "28 Nov – 26 Dec",
+          cost: "Free",
+          desc: "A nearly 7-metre Christmas tree built from 272,162 LEGO bricks, covered in Aussie ornaments — cockatoos, koalas in Santa hats, a platypus. Free crafts 11am–3pm daily and light shows through the day.",
+          tip: "Tue 15 Dec, 10am: Emma Memma does a free 40-minute Twirly Tuesday show at the tree — the pick of the dates for this age.",
+          url: "https://www.myer.com.au/content/santaland-instore-experiences"
+        },
+        {
+          id: "prehistoric-planet", name: "Prehistoric Planet: Discovering Dinosaurs",
+          img: "DATAIMG:03", alt: "Families watching life-sized dinosaurs projected on the walls of an immersive exhibition",
+          place: "Carriageworks, Eveleigh", drive: "~5 min drive",
+          start: "2026-12-11", end: "2027-01-31", datesLabel: "11 Dec – 31 Jan",
+          cost: "From $25.90",
+          desc: "Life-sized dinosaurs projected on all four walls of Bay 17 — a T. rex hunt, a giant Mosasaurus, a baby dinosaur hatching. From the Apple TV series, narrated by Damian Lewis with a Hans Zimmer score. One loop is 50 minutes.",
+          tip: "Sessions are mornings only — 10am–1pm, from 9am on weekends (and daily from 19 Dec). Bright lights and constant sound throughout — worth a thought for the toddler. Closed Christmas Day and 26 Jan. $3 booking fee per ticket.",
+          url: "http://whatson.cityofsydney.nsw.gov.au/events/prehistoric-planet-discovering-dinosaurs"
+        },
+        {
+          id: "sea-museum", name: "Summer at the Sea Museum",
+          img: "DATAIMG:04", alt: "Two boys taking the wheel of a tall ship at the Australian National Maritime Museum",
+          place: "Maritime Museum, Darling Harbour", drive: "~12 min drive",
+          start: "2026-12-18", end: "2027-01-31", datesLabel: "18 Dec – 31 Jan",
+          cost: "Family $99 · under-4s free",
+          desc: "A summer of ocean play: grow a reef in Sea Forest, build a hideaway at The Seahorse Hotel, reef crafts and water play at Kids on Deck, Mini Mariners for the little ones, plus the ships to climb aboard.",
+          tip: "See It All ticket (2 adults + up to 3 kids) covers everything; permanent galleries are free. Erth's Crocodilian Legends puppet show runs 9–31 Jan (ages 4–14, $29, book ahead). 20% off tickets bought before 18 Dec.",
+          url: "https://www.darlingharbour.com/whats-on/events/summer-at-the-sea-museum"
+        },
+        {
+          id: "minecraft", name: "Minecraft Experience: Villager Rescue",
+          img: "DATAIMG:05", alt: "A family inside the Minecraft Experience, surrounded by life-sized blocky Creeper and village scenery",
+          place: "Big Top, Luna Park, Milsons Point", drive: "~15 min drive",
+          start: "2026-12-18", end: "2027-04-25", datesLabel: "18 Dec – 25 Apr",
+          cost: "From $49 · under-2s free",
+          desc: "The game stepped off the screen: a one-hour walk-through quest through Minecraft biomes — collect resources, craft, battle mobs and rescue the villagers. Australian debut, and no game knowledge needed.",
+          tip: "Organisers rate it best for ages 7+, so this is the stretch pick for the almost-5 — the toddler comes free. Family packs of 4+ work out at $41.65 each. Closed Tuesdays.",
+          url: "https://www.minecraftexperience.com/villager-rescue-sydney/plan-your-visit/"
+        },
+        {
+          id: "patagonia", name: "The World's Biggest Dinosaur: Dinosaurs of Patagonia",
+          img: "DATAIMG:06", alt: "The enormous mounted skeleton of Patagotitan, one of the largest dinosaurs ever found",
+          place: "Australian Museum, Darlinghurst", drive: "~10 min drive",
+          start: "2026-11-28", end: "2027-05-02", datesLabel: "28 Nov – 2 May",
+          cost: "Adult $23 · child $16 early bird",
+          desc: "Meet Patagotitan — almost 38 metres long and one of the largest dinosaurs ever found — among 16 skeleton casts and rare fossils from Argentina. General museum entry stays free; this is the ticketed blockbuster.",
+          tip: "Book ahead and save ($29/$20 on the day). Under-3s free. A low-sensory session runs Sat 5 Dec, 8–9:30am. Allow 45–60 minutes.",
+          url: "https://www.ellaslist.com.au/sydney/events/dinosaurs-of-patagonia"
+        },
+        {
+          id: "licence-to-spy", name: "Top Secret: Licence to Spy",
+          img: "DATAIMG:07", alt: "Children trying spy gadgets at a hands-on espionage exhibition",
+          place: "Fever Pavilion, Sydney Olympic Park", drive: "~25 min drive",
+          start: "2026-12-03", end: null, datesLabel: "From Thu 3 Dec",
+          cost: "From $15.90",
+          desc: "Kids become secret agents: grab a Spy File, decipher codes, test gadgets and crack a criminal case across 21 interactive science exhibits. Indoor and air-conditioned.",
+          tip: "End date hasn't been announced yet — we'll keep an eye on it. The missions suit the 5-year-old; the toddler will mostly ride along.",
+          url: "https://feverup.com/m/801825/"
+        }
+      ];
+
+      var PLACES = [
+        {
+          id: "gunyama", name: "Gunyama Park Aquatic & Recreation Centre", isNew: true,
+          img: "DATAIMG:08", alt: "The indoor aqua play area at Gunyama Park, with a wide yellow slide and tipping bucket",
+          place: "Zetland", drive: "~5 min drive", cost: "Family $22.80 · under-3s free",
+          desc: "The water park with the slide: an indoor aqua play zone with a double-wide slide (a parent can ride down with a bub), a smaller tot slide, spray arches and a mega tipping bucket — plus a 50m outdoor pool set in a beach-entry pool for paddling.",
+          tip: "Open 6am–8pm daily; aqua play from 9am. Casual entry: adult $9.20, child 3–16 $6. Right next door to Alexandria.",
+          url: "https://www.cityofsydney.nsw.gov.au/pools/gunyama-park-aquatic-recreation-centre"
+        },
+        {
+          id: "observatory", name: "Sydney Observatory", isNew: true,
+          img: "DATAIMG:09", alt: "The Sydney Observatory telescope dome open at night, with the Harbour Bridge lit up behind it",
+          place: "Millers Point", drive: "~15 min drive", cost: "Grounds free · family tour $36 / $24",
+          desc: "For the space fan: a heritage observatory above The Rocks with historic telescopes — including Australia's oldest working telescope — planetarium sessions and harbour views. Grounds and exhibitions are free, Thu–Sun 12–7:30pm.",
+          tip: "The Guided Family Tour (Wed–Sun, ~1 hr) is designed for ages 6+, so it's one to grow into — and it climbs 100+ stairs, so leave the pram behind. Book ahead; viewing depends on cloud cover.",
+          url: "https://powerhouse.com.au/program/sydney-observatory-family-tours"
+        },
+        {
+          id: "wild-play", name: "Ian Potter Children's Wild Play Garden",
+          img: "DATAIMG:10", alt: "Children playing among the water jets and rocks of the Wild Play Garden",
+          place: "Centennial Park", drive: "~10 min drive", cost: "Free",
+          desc: "Fenced nature play for ages 2–12: dry creek beds, artesian water play, bamboo forest, banksia tunnels, a treehouse and a giant slide. Toddlers get sand and shallow water; the 5-year-old gets the climbing.",
+          tip: "Open 10am–5pm daily (closed every August; no water play in winter). Pack swimmers, towel and water bottles — the water area is unshaded and there are no bubblers.",
+          url: "https://www.centennialparklands.com.au/wildplay"
+        },
+        {
+          id: "australian-museum", name: "Australian Museum",
+          img: "DATAIMG:11", alt: "Dinosaur skeletons facing off in the Australian Museum's Dinosaurs gallery",
+          place: "Darlinghurst", drive: "~10 min drive", cost: "Free entry",
+          desc: "Dinosaurs gallery with life-size skeletons and touchable fossils, 400+ animals in Wild Planet, and Burra — a play-and-learn space on Level 2 following an eel's journey, made for little kids.",
+          tip: "Open 10am–5pm daily. The Dinosaurs gallery has realistic roars, thunder and flashing lights — bring headphones if the toddler is sensitive. Burra closes 4:30pm.",
+          url: "https://australian.museum/visit/admission/"
+        },
+        {
+          id: "tumbalong", name: "Darling Quarter & Tumbalong Park Playground",
+          img: "DATAIMG:12", alt: "Children splashing through the water play jets at Tumbalong Park, Darling Harbour",
+          place: "Darling Harbour", drive: "~12 min drive", cost: "Free",
+          desc: "One of the CBD's biggest playgrounds: a 21m flying fox, 8m slide and climbing ropes for the 5-year-old, toddler swings, sandpit with diggers and a big water-play area with pumps, jets and dams to divert.",
+          tip: "Best on a warm day — bring swimmers and a change of clothes. Very busy on weekends; shade, seating and toilets nearby.",
+          url: "https://www.cityofsydney.nsw.gov.au/playgrounds/tumbalong-park-playground"
+        },
+        {
+          id: "botanic-garden", name: "Royal Botanic Garden & The Calyx",
+          img: "DATAIMG:13", alt: "The towering living green wall inside The Calyx glasshouse",
+          place: "The Domain, CBD", drive: "~12 min drive", cost: "Free · Calyx by donation",
+          desc: "Thirty hectares of harbourside lawns to roam, ducks and eels in the ponds, cockatoos at close range — plus The Calyx, an indoor glasshouse with a huge living green wall and a walk-through rainforest exhibition.",
+          tip: "Garden open 7am–sunset; The Calyx 10am–4pm (check for private-event closures). Go early, before the heat and the crowds.",
+          url: "https://www.botanicgardens.org.au/whats-on/alchemy-rainforest"
+        },
+        {
+          id: "art-messy", name: "Art Gallery of NSW, MCA & messy play",
+          img: "DATAIMG:14", alt: "Families reading and drawing in the children's art library at the Art Gallery of NSW",
+          place: "The Domain & The Rocks", drive: "~12 min drive", cost: "Galleries free · messy play ~$18–30/child",
+          desc: "Two free galleries with real kids' programming: the Art Gallery's Children's Art Library (cubby houses, drawing tables, story time) and MCA Art Play, a free drop-in for ages 0–5. Dedicated messy-play studios in Bondi Junction and Collaroy handle the paint so your kitchen doesn't.",
+          tip: "Art library open 10:30am–4pm daily. MCA Art Play sessions are seasonal — check dates before planning around it. The best rainy-day combo with the Australian Museum.",
+          url: "https://www.artgallery.nsw.gov.au/visit/plan-your-visit/kids-and-families/"
+        },
+        {
+          id: "cockatoo-island", name: "Cockatoo Island by ferry",
+          img: "DATAIMG:15", alt: "A family on the ferry deck approaching Cockatoo Island",
+          place: "Sydney Harbour", drive: "Ferry from Barangaroo",
+          cost: "Free entry · ferry fare only",
+          desc: "The ferry ride is half the fun (~9 minutes from Barangaroo), then it's tunnels, giant cranes and dockyards to explore, a cathedral-like turbine hall, and lawns made for picnics, balls and kites.",
+          tip: "Lower island is flat and pram-friendly; the upper island has steps — bring a carrier for the toddler. On the first Tuesday of the month a giant crane is demonstrated.",
+          url: "https://www.cockatooisland.gov.au/en/visit-us/plan-your-trip/"
+        },
+        {
+          id: "nielsen-park", name: "Nielsen Park & Shark Beach",
+          img: "DATAIMG:16", alt: "The calm, tree-backed sand and turquoise water of Shark Beach at Nielsen Park",
+          place: "Vaucluse", drive: "~20 min drive", cost: "Free",
+          desc: "About the gentlest swim in Sydney: calm, nearly wave-free harbour water with a summer shark net, backed by huge fig-shaded lawns, a playground and a waterfront cafe. A toddler can wade while the 5-year-old splashes out further.",
+          tip: "Arrive before 9am in summer — Greycliffe Ave parking fills fast. Shade is on the lawns, not the sand, so bring an umbrella. Not patrolled; check Beachwatch before swimming.",
+          url: "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/nielsen-park"
+        },
+        {
+          id: "blaxland", name: "Blaxland Riverside Park",
+          img: "DATAIMG:17", alt: "The colourful mounds, tunnel slides and spinning disc at Blaxland Riverside Park",
+          place: "Sydney Olympic Park", drive: "~25 min drive", cost: "Free",
+          desc: "Three hectares of play on the Parramatta River: double flying fox, mega-swing, tunnel slides, a multi-level treehouse, a dedicated toddler zone — and the largest outdoor water-play area in NSW, with 170 jets.",
+          tip: "Not fenced and right by the river — keep the toddler in sight. Water play 10am–5pm in daylight saving. Parking is free for the first 2 hours if you register your plate.",
+          url: "https://www.sydneyolympicpark.nsw.gov.au/parks-and-playgrounds/blaxland-riverside-park"
+        },
+        {
+          id: "lane-cove", name: "Lane Cove National Park",
+          img: "DATAIMG:18", alt: "Rowboats moored along the calm, tree-lined Lane Cove River",
+          place: "Chatswood West", drive: "~25 min drive", cost: "$8 per vehicle",
+          desc: "Bush on the river, minutes from the city: the shaded Jenkins Hill playground (baby swing, sandpit, balancing crocodile), a cafe, short nature trails, a flying-fox colony — and rowboats, kayaks and pedal boats for hire at the boatshed.",
+          tip: "Open 9am–7pm in daylight saving. Use the Delhi Road entrance for the riverside and boatshed. Boat hire prices weren't published — check at the shed.",
+          url: "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/lane-cove-national-park"
+        },
+        {
+          id: "auburn-gardens", name: "Auburn Botanic Gardens",
+          img: "DATAIMG:19", alt: "The red bridge over the koi lake in the Japanese garden at Auburn Botanic Gardens",
+          place: "Auburn", drive: "~30 min drive", cost: "Free weekdays · ~$19.50 weekend",
+          desc: "Japanese garden with a koi lake and red bridges, rose gardens and rainforest walks — plus a fauna reserve (wallabies, kangaroos, emu, a wombat) and peacocks wandering free at toddler eye level.",
+          tip: "Free on weekdays; on weekends non-residents pay (adult $8, child 5–15 $3.50, under-5s free). Keeper feeding at 10am and 2pm on weekends. Flat and pram-friendly throughout.",
+          url: "https://www.cumberland.nsw.gov.au/auburn-botanic-gardens"
+        },
+        {
+          id: "manly-shelly", name: "Manly ferry, Shelly Beach & Fairy Bower",
+          img: "DATAIMG:20", alt: "The sheltered turquoise bay of Shelly Beach at Manly",
+          place: "Manly", drive: "Ferry ~30 min · drive ~35 min",
+          cost: "Free · ferry fare only",
+          desc: "Take the big ferry from Circular Quay (sit upstairs, outside, on the right for the Bridge and Heads), then a flat 15-minute pram walk past Fairy Bower Rockpool to Shelly Beach — a sheltered bay with virtually no surf.",
+          tip: "Toddlers can paddle safely at Shelly; the 5-year-old can spot fish in the shallows. Take the slow Freshwater-class ferry, not the fast one. BBQs, toilets and a cafe at the beach.",
+          url: "https://www.sydney.com/articles/things-to-do-in-manly-with-kids"
+        },
+        {
+          id: "featherdale", name: "Featherdale Sydney Wildlife Park",
+          img: "DATAIMG:21", alt: "A visitor hand-feeding a kangaroo at Featherdale Wildlife Park",
+          place: "Doonside (day trip)", drive: "~45 min drive", cost: "~$114 family online · $127 gate",
+          desc: "Hand-feed kangaroos, wallabies and quokkas, and meet koalas, wombats, dingoes and penguins. Small, flat and walkable — animals close and touchable, which suits a toddler's attention span far better than a big zoo.",
+          tip: "Adult $49, child 3–15 $29, under-3s free; 10% off online with code ONLINE10. Go early while the animals are active. Kids go free on their actual birthday (book online, bring ID).",
+          url: "https://www.featherdale.com.au/visit/"
+        },
+        {
+          id: "calmsley-hill", name: "Calmsley Hill City Farm",
+          img: "DATAIMG:22", alt: "The red tractor pulling wagons of families around Calmsley Hill City Farm",
+          place: "Abbotsbury (day trip)", drive: "~45 min drive", cost: "~$98–106 family",
+          desc: "A working farm day: cow milking, animal patting in the nursery, working-dog and stock-whip shows, tractor rides and a new playground. The daily shows give a toddler's day some structure.",
+          tip: "Prices differ between listings (~$98–106 for this family, under-3s free) — check the ticket page before you go. Tractor rides ~$4, feed bags ~$2.50. Weekday entry closes at 2pm.",
+          url: "https://www.calmsleyhill.com.au/visitor-information/buy-tickets/"
+        },
+        {
+          id: "narrabeen", name: "Narrabeen Lagoon Trail & Bilarong Reserve",
+          img: "DATAIMG:23", alt: "The shaded playground at Bilarong Reserve beside Narrabeen Lagoon",
+          place: "North Narrabeen", drive: "~45 min drive", cost: "Free",
+          desc: "A flat, step-free trail around Sydney's largest coastal lagoon — do a short section while the 5-year-old scoots and the toddler rides in the pram. Bilarong Reserve has an enclosed toddler playground plus a climbing-net area for bigger kids, and pelicans and black swans on the water.",
+          tip: "Good short section: Jamieson Park to Middle Creek (2.7km). No cafe at Bilarong — pack lunch for the free electric BBQs. The lagoon edge is unfenced, so keep paddlers within reach.",
+          url: "https://www.northernbeaches.nsw.gov.au/things-to-do/recreation-area/narrabeen-lagoon-trail"
+        },
+        {
+          id: "rail-museum", name: "NSW Rail Museum & heritage steam train",
+          img: "DATAIMG:24", alt: "A heritage steam locomotive at the NSW Rail Museum in Thirlmere",
+          place: "Thirlmere (day trip)", drive: "~1 hr 5 min drive", cost: "Museum $35 · with train $85",
+          desc: "Australia's biggest collection of heritage trains, with undercover exhibits, soft play and BRIO tables — and the main event: a 40-minute steam train ride to Buxton and back. Peak excitement for a train-mad 5-year-old.",
+          tip: "Family prices are museum-only $35, or $85 with the train (infants free). Trains run weekends and school holidays only, 10:45am, 12:15pm and 2pm — arrive 30 minutes early. Prams can't ride the train; bring a carrier. Tots & Tracks runs Tuesdays in term time for ages 0–5.",
+          url: "https://nswrailmuseum.com.au/visit"
+        }
+      ];
+
+      var ALL = {};
+      EVENTS.concat(PLACES).forEach(function (item) { ALL[item.id] = item; });
+
+      /* Triage state lives in memory for this visit only. */
+      var state = {}; /* id -> "keen" | "done" | "no" */
+      var lastRemoved = null;
+      var toastTimer = null;
+
+      function todayStr() {
+        var d = new Date();
+        var m = String(d.getMonth() + 1).padStart(2, "0");
+        var day = String(d.getDate()).padStart(2, "0");
+        return d.getFullYear() + "-" + m + "-" + day;
+      }
+      function daysBetween(a, b) {
+        return Math.round((new Date(b + "T00:00:00") - new Date(a + "T00:00:00")) / 86400000);
+      }
+      function fmtDate(iso) {
+        return new Date(iso + "T00:00:00").toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short" });
+      }
+      function eventStatus(ev) {
+        var t = todayStr();
+        if (ev.start && t < ev.start) return { label: "Starts " + fmtDate(ev.start), live: false };
+        if (ev.end) {
+          var left = daysBetween(t, ev.end);
+          if (left === 0) return { label: "Last day today", live: true };
+          if (left === 1) return { label: "Ends tomorrow", live: true };
+          if (left <= 21) return { label: left + " days left", live: true };
+          return { label: "On now", live: true };
+        }
+        return { label: "On now", live: true };
+      }
+      function eventVisible(ev) {
+        return !ev.end || ev.end >= todayStr();
+      }
+
+      function el(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text != null) n.textContent = text;
+        return n;
+      }
+
+      function buildCard(item, kind) {
+        var card = el("article", "card");
+        var img = document.createElement("img");
+        img.src = item.img; img.alt = item.alt; img.loading = "lazy";
+        card.appendChild(img);
+
+        var body = el("div", "card-body");
+        body.appendChild(el("h3", null, item.name));
+
+        var meta = el("div", "meta");
+        if (state[item.id] === "keen") meta.appendChild(el("span", "chip keen-chip", "★ Keen"));
+        if (item.isNew) meta.appendChild(el("span", "chip new-chip", "New"));
+        if (kind === "event") {
+          var st = eventStatus(item);
+          meta.appendChild(el("span", "chip dates", item.datesLabel + " · " + st.label));
+        }
+        meta.appendChild(el("span", "chip", item.place));
+        meta.appendChild(el("span", "chip", item.drive));
+        meta.appendChild(el("span", "chip", item.cost));
+        body.appendChild(meta);
+
+        body.appendChild(el("p", null, item.desc));
+        body.appendChild(el("p", "tip", item.tip));
+        body.appendChild(el("div", "spacer"));
+
+        var link = el("a", "more-info", "More info & booking →");
+        link.href = item.url; link.target = "_blank"; link.rel = "noopener";
+        body.appendChild(link);
+
+        var triage = el("div", "triage");
+        var keenBtn = el("button", state[item.id] === "keen" ? "on-keen" : "", state[item.id] === "keen" ? "★ Keen" : "☆ Keen");
+        keenBtn.type = "button";
+        keenBtn.setAttribute("aria-pressed", state[item.id] === "keen" ? "true" : "false");
+        keenBtn.addEventListener("click", function () { setState(item.id, state[item.id] === "keen" ? null : "keen"); });
+        var doneBtn = el("button", "", state[item.id] === "done" ? "↩ Move back" : "✓ Done");
+        doneBtn.type = "button";
+        doneBtn.addEventListener("click", function () { setState(item.id, state[item.id] === "done" ? null : "done"); });
+        var noBtn = el("button", "", "✕ Not for us");
+        noBtn.type = "button";
+        noBtn.addEventListener("click", function () { setState(item.id, "no"); showToast(item); });
+        triage.appendChild(keenBtn); triage.appendChild(doneBtn); triage.appendChild(noBtn);
+        body.appendChild(triage);
+
+        card.appendChild(body);
+        return card;
+      }
+
+      function sortKeenFirst(list) {
+        return list.slice().sort(function (a, b) {
+          var ka = state[a.id] === "keen" ? 0 : 1;
+          var kb = state[b.id] === "keen" ? 0 : 1;
+          return ka - kb;
+        });
+      }
+
+      function render() {
+        var events = sortKeenFirst(EVENTS.filter(function (e) {
+          return eventVisible(e) && state[e.id] !== "done" && state[e.id] !== "no";
+        }));
+        var places = sortKeenFirst(PLACES.filter(function (p) {
+          return state[p.id] !== "done" && state[p.id] !== "no";
+        }));
+        var done = EVENTS.concat(PLACES).filter(function (i) { return state[i.id] === "done"; });
+
+        fill("grid-events", events, "event");
+        fill("grid-always", places, "place");
+        fill("grid-done", done, "place");
+
+        document.getElementById("empty-events").hidden = events.length > 0;
+        document.getElementById("empty-always").hidden = places.length > 0;
+        document.getElementById("done-section").hidden = done.length === 0;
+        document.getElementById("count-events").textContent = "(" + events.length + ")";
+        document.getElementById("count-always").textContent = "(" + places.length + ")";
+      }
+      function fill(gridId, items, kind) {
+        var grid = document.getElementById(gridId);
+        grid.textContent = "";
+        items.forEach(function (item) {
+          grid.appendChild(buildCard(item, EVENTS.indexOf(item) >= 0 ? "event" : kind));
+        });
+      }
+
+      function setState(id, value) {
+        if (value === null) delete state[id]; else state[id] = value;
+        render();
+      }
+
+      function showToast(item) {
+        lastRemoved = item.id;
+        document.getElementById("toast-text").textContent = "Removed “" + item.name + "”";
+        var toast = document.getElementById("toast");
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 6000);
+      }
+      document.getElementById("toast-undo").addEventListener("click", function () {
+        if (lastRemoved) setState(lastRemoved, null);
+        document.getElementById("toast").classList.remove("show");
+      });
+
+      /* Events / Always there toggle */
+      var btnEvents = document.getElementById("btn-events");
+      var btnAlways = document.getElementById("btn-always");
+      function showView(which) {
+        var eventsOn = which === "events";
+        document.getElementById("view-events").hidden = !eventsOn;
+        document.getElementById("view-always").hidden = eventsOn;
+        btnEvents.setAttribute("aria-pressed", eventsOn ? "true" : "false");
+        btnAlways.setAttribute("aria-pressed", eventsOn ? "false" : "true");
+      }
+      btnEvents.addEventListener("click", function () { showView("events"); });
+      btnAlways.addEventListener("click", function () { showView("always"); });
+
+      /* Back to top */
+      var toTop = document.getElementById("to-top");
+      window.addEventListener("scroll", function () {
+        toTop.classList.toggle("show", window.scrollY > 600);
+      }, { passive: true });
+      toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+      render();
+    </script>
+  
+<script>
+document.querySelectorAll('img').forEach(async (img)=>{
+  const m=(img.getAttribute('src')||'').match(/^DATAIMG:(\d+)$/);
+  if(!m) return;
+  const n=m[1];
+  const exts=['jpg','png','webp','gif'];
+  for(const e of exts){
+    try{
+      const r=await fetch(`assets/img-${n}.${e}.b64`);
+      if(!r.ok) continue;
+      const b64=(await r.text()).trim();
+      const mime=e==='jpg'?'image/jpeg':e==='png'?'image/png':e==='webp'?'image/webp':'image/gif';
+      img.src=`data:${mime};base64,${b64}`;
+      break;
+    }catch(_){}
+  }
+});
+</script>
+</body>
+</html>
