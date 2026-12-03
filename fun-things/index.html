@@ -163,7 +163,7 @@
     <main id="top">
       <section class="whats-new" aria-label="What's new">
         <strong>What's new · Thu 3 Dec 2026</strong>
-        <p>New: Murakami at the Art Gallery, DigiPark's Christmas Rescue and the Pyrmont Christmas Concert.</p>
+        <p>New: Dinosaur Valley at Scenic World, and messy play split out as its own place.</p>
       </section>
 
       <div class="toggle-wrap">
@@ -345,6 +345,16 @@
           url: "https://www.darlingharbour.com/whats-on/events/summer-at-the-sea-museum"
         },
         {
+          id: "dinosaur-valley", name: "Dinosaur Valley", isNew: true,
+          img: "DATAIMG:37", alt: "A life-sized dinosaur among the ferns and trees of the rainforest at Dinosaur Valley, Scenic World",
+          place: "Scenic World, Katoomba", drive: "~1 hr 45 min drive",
+          start: "2026-09-26", end: "2027-01-31", datesLabel: "26 Sep – 31 Jan",
+          cost: "~$166 family · under-3s free",
+          desc: "Over 60 dinosaurs across 32 species roam the rainforest valley floor at Scenic World. Pick up a Dinosaur Valley Passport, meet the Dinosaur Rangers and pat a baby dinosaur — all included with a Scenic World day pass, with unlimited rides on the Railway, Skyway and Cableway.",
+          tip: "Adults from $64, kids from $38.40, under-3s free — a full day trip to the Blue Mountains, so go early and do the valley floor first.",
+          url: "https://www.scenicworld.com.au/events/dinosaur-valley"
+        },
+        {
           id: "minecraft", name: "Minecraft Experience: Villager Rescue",
           img: "DATAIMG:13", alt: "A family inside the Minecraft Experience, surrounded by life-sized blocky Creeper and village scenery",
           place: "Big Top, Luna Park, Milsons Point", drive: "~15 min drive",
@@ -436,11 +446,11 @@
           url: "https://www.botanicgardens.org.au/whats-on/alchemy-rainforest"
         },
         {
-          id: "art-messy", name: "Art Gallery of NSW, MCA & messy play",
+          id: "art-gallery-mca", name: "Art Gallery of NSW & MCA kids",
           img: "DATAIMG:22", alt: "Families reading and drawing in the children's art library at the Art Gallery of NSW",
-          place: "The Domain & The Rocks", drive: "~12 min drive", cost: "Galleries free · messy play ~$18–30/child",
-          desc: "Two free galleries with real kids' programming: the Art Gallery's Children's Art Library (cubby houses, drawing tables, story time) and MCA Art Play, a free drop-in for ages 0–5. Dedicated messy-play studios in Bondi Junction and Collaroy handle the paint so your kitchen doesn't.",
-          tip: "Art library open 10:30am–4pm daily. MCA Art Play sessions are seasonal — check dates before planning around it. The best rainy-day combo with the Australian Museum.",
+          place: "The Domain & The Rocks", drive: "~12 min drive", cost: "Free",
+          desc: "Two free galleries with real kids' programming: the Art Gallery's Children's Art Library — cubby houses, drawing tables and story time — and MCA Art Play at The Rocks, a free drop-in for ages 0–5.",
+          tip: "Children's Art Library open 10:30am–4pm daily. MCA Art Play sessions are seasonal — check dates before planning around it. The best rainy-day combo with the Australian Museum.",
           url: "https://www.artgallery.nsw.gov.au/visit/plan-your-visit/kids-and-families/"
         },
         {
@@ -459,6 +469,15 @@
           desc: "About the gentlest swim in Sydney: calm, nearly wave-free harbour water with a summer shark net, backed by huge fig-shaded lawns, a playground and a waterfront cafe. A toddler can wade while the 5-year-old splashes out further.",
           tip: "Arrive before 9am in summer — Greycliffe Ave parking fills fast. Shade is on the lawns, not the sand, so bring an umbrella. Not patrolled; check Beachwatch before swimming.",
           url: "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/nielsen-park"
+        },
+        {
+          id: "messy-play", name: "Messy play studios", isNew: true,
+          img: "DATAIMG:38", alt: "A young child doing messy sensory art play at a studio table covered in paint and mixtures",
+          place: "Bondi Junction & Collaroy", drive: "~20–45 min drive", cost: "From $18/child",
+          desc: "Dedicated messy and sensory play, so the paint stays out of your kitchen. Play Studio Kids in Bondi Junction has a sandpit, indoor mud kitchen and process art, music and science for ages 4 months–5 years. Explore & Play Studio at Long Reef Surf Club, Collaroy, runs sensory, messy and water play for ages 18 months–5.",
+          tip: "Play Studio Kids, 155 Oxford St, Bondi Junction — from about $27.50/week on enrolment. Explore & Play runs Tue–Thu with 9:30am and 11am sessions, $18 per child casual.",
+          url: "https://playstudiokids.com.au/", urlLabel: "Play Studio Kids: more info & booking →",
+          url2: "https://www.exploreandplaystudio.com.au/", url2Label: "Explore & Play Studio: more info & booking →"
         },
         {
           id: "blaxland", name: "Blaxland Riverside Park",
@@ -603,9 +622,14 @@
         body.appendChild(el("p", "tip", item.tip));
         body.appendChild(el("div", "spacer"));
 
-        var link = el("a", "more-info", "More info & booking →");
+        var link = el("a", "more-info", item.urlLabel || "More info & booking →");
         link.href = item.url; link.target = "_blank"; link.rel = "noopener";
         body.appendChild(link);
+        if (item.url2) {
+          var link2 = el("a", "more-info", item.url2Label || "More info & booking →");
+          link2.href = item.url2; link2.target = "_blank"; link2.rel = "noopener";
+          body.appendChild(link2);
+        }
 
         var triage = el("div", "triage");
         var keenBtn = el("button", state[item.id] === "keen" ? "on-keen" : "", state[item.id] === "keen" ? "★ Keen" : "☆ Keen");
@@ -700,6 +724,7 @@
 
       render();
     </script>
+  
   <script>
 document.querySelectorAll('img').forEach(async (img)=>{
   const m=(img.getAttribute('src')||'').match(/^DATAIMG:(\d+)$/);
