@@ -64,6 +64,28 @@
       .whats-new p { margin: 0 0 4px; }
       .whats-new p:last-child { margin-bottom: 0; color: var(--ink-soft); font-size: .86rem; }
 
+      /* Search */
+      .search-wrap { margin: 12px 0 0; }
+      .search-box {
+        display: flex; align-items: center; gap: 8px;
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 999px; padding: 4px 4px 4px 14px; box-shadow: var(--shadow);
+      }
+      .search-box svg { flex: 0 0 auto; color: var(--ink-soft); }
+      .search-box input {
+        flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink);
+        font: inherit; font-size: 1rem; min-height: 44px; outline: none; padding: 0;
+        -webkit-appearance: none; appearance: none;
+      }
+      .search-box input::placeholder { color: var(--ink-soft); }
+      .search-box input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+      .search-clear {
+        appearance: none; border: 1px solid var(--line); background: var(--chip-bg); color: var(--ink);
+        font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer;
+        min-height: 36px; border-radius: 999px; padding: 6px 12px; white-space: nowrap; flex: 0 0 auto;
+      }
+      .search-clear:active { transform: translateY(1px); }
+
       /* Toggle */
       .toggle-wrap { position: sticky; top: 0; z-index: 20; padding: 12px 0 10px; background: var(--bg); }
       .toggle {
@@ -165,6 +187,14 @@
         <strong>What's new · Thu 3 Dec 2026</strong>
         <p>New: Dinosaur Valley at Scenic World, and messy play split out as its own place.</p>
       </section>
+
+      <div class="search-wrap">
+        <div class="search-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+          <input type="search" id="search-input" placeholder="Search by name, suburb or keyword…" aria-label="Search places and events" autocomplete="off" enterkeyhint="search" />
+          <button type="button" id="search-clear" class="search-clear" hidden>Clear ✕</button>
+        </div>
+      </div>
 
       <div class="toggle-wrap">
         <div class="toggle" role="group" aria-label="Switch between events and places that are always there">
@@ -561,6 +591,8 @@
       var state = {}; /* id -> "keen" | "done" | "no" */
       var lastRemoved = null;
       var toastTimer = null;
+      var searchQuery = "";
+      var searchRaw = "";
 
       function todayStr() {
         var d = new Date();
@@ -588,6 +620,15 @@
       }
       function eventVisible(ev) {
         return !ev.end || ev.end >= todayStr();
+      }
+      function matchesSearch(item) {
+        if (!searchQuery) return true;
+        var hay = ((item.name || "") + " " + (item.place || "") + " " + (item.desc || "")).toLowerCase();
+        var tokens = searchQuery.split(/\s+/).filter(Boolean);
+        for (var i = 0; i < tokens.length; i++) {
+          if (hay.indexOf(tokens[i]) === -1) return false;
+        }
+        return true;
       }
 
       function el(tag, cls, text) {
@@ -658,20 +699,30 @@
       }
 
       function render() {
+        var searching = !!searchQuery;
         var events = sortKeenFirst(EVENTS.filter(function (e) {
-          return eventVisible(e) && state[e.id] !== "done" && state[e.id] !== "no";
+          return eventVisible(e) && state[e.id] !== "done" && state[e.id] !== "no" && matchesSearch(e);
         }));
         var places = sortKeenFirst(PLACES.filter(function (p) {
-          return state[p.id] !== "done" && state[p.id] !== "no";
+          return state[p.id] !== "done" && state[p.id] !== "no" && matchesSearch(p);
         }));
-        var done = EVENTS.concat(PLACES).filter(function (i) { return state[i.id] === "done"; });
+        var done = EVENTS.concat(PLACES).filter(function (i) { return state[i.id] === "done" && matchesSearch(i); });
 
         fill("grid-events", events, "event");
         fill("grid-always", places, "place");
         fill("grid-done", done, "place");
 
-        document.getElementById("empty-events").hidden = events.length > 0;
-        document.getElementById("empty-always").hidden = places.length > 0;
+        var emptyEvents = document.getElementById("empty-events");
+        var emptyAlways = document.getElementById("empty-always");
+        if (searching) {
+          emptyEvents.textContent = "No matches for \u201C" + searchRaw + "\u201D — try a different search or tap Clear.";
+          emptyAlways.textContent = "No matches for \u201C" + searchRaw + "\u201D — try a different search or tap Clear.";
+        } else {
+          emptyEvents.textContent = "Nothing left here — everything's been done or removed.";
+          emptyAlways.textContent = "Nothing left here — everything's been done or removed.";
+        }
+        emptyEvents.hidden = events.length > 0;
+        emptyAlways.hidden = places.length > 0;
         document.getElementById("done-section").hidden = done.length === 0;
         document.getElementById("count-events").textContent = "(" + events.length + ")";
         document.getElementById("count-always").textContent = "(" + places.length + ")";
@@ -702,6 +753,24 @@
         document.getElementById("toast").classList.remove("show");
       });
 
+      /* Search */
+      var searchInput = document.getElementById("search-input");
+      var searchClear = document.getElementById("search-clear");
+      searchInput.addEventListener("input", function () {
+        searchRaw = searchInput.value.trim();
+        searchQuery = searchRaw.toLowerCase();
+        searchClear.hidden = !searchRaw;
+        render();
+      });
+      searchClear.addEventListener("click", function () {
+        searchInput.value = "";
+        searchRaw = "";
+        searchQuery = "";
+        searchClear.hidden = true;
+        render();
+        searchInput.focus();
+      });
+
       /* Events / Always there toggle */
       var btnEvents = document.getElementById("btn-events");
       var btnAlways = document.getElementById("btn-always");
@@ -724,8 +793,7 @@
 
       render();
     </script>
-  
-  <script>
+    <script>
 document.querySelectorAll('img').forEach(async (img)=>{
   const m=(img.getAttribute('src')||'').match(/^DATAIMG:(\d+)$/);
   if(!m) return;
