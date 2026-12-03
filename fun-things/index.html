@@ -162,8 +162,8 @@
   <body>
     <main id="top">
       <section class="whats-new" aria-label="What's new">
-        <strong>What's new · Wed 2 Dec 2026</strong>
-        <p>The list is checked every 2nd day for new events until the end of January.</p>
+        <strong>What's new · Thu 3 Dec 2026</strong>
+        <p>New: Murakami at the Art Gallery, DigiPark's Christmas Rescue and the Pyrmont Christmas Concert.</p>
       </section>
 
       <div class="toggle-wrap">
@@ -192,7 +192,7 @@
       </section>
 
       <footer>
-        <p>Prices and details checked 2 December 2026 — check the linked page before you go, as times and prices change. Ferry trips are Opal fare; drive times are off-peak estimates from Alexandria, Sydney.</p>
+        <p>Prices and details checked 3 December 2026 — check the linked page before you go, as times and prices change. Ferry trips are Opal fare; drive times are off-peak estimates from Alexandria, Sydney.</p>
         <p>Not on the list on purpose: SEA LIFE Aquarium and Taronga Zoo (you know those), and Powerhouse Museum Ultimo, which is closed for renovation.</p>
       </footer>
     </main>
@@ -204,6 +204,16 @@
       "use strict";
 
       var EVENTS = [
+        {
+          id: "pyrmont-concert", name: "Pyrmont Christmas Concert", isNew: true,
+          img: "DATAIMG:34", alt: "Pirrama Park in Pyrmont, with its playground, lawns and harbour foreshore",
+          place: "Pirrama Park, Pyrmont", drive: "~10 min drive",
+          start: "2026-12-06", end: "2026-12-06", datesLabel: "Sun 6 Dec only",
+          cost: "Free",
+          desc: "Free outdoor Christmas concert in Pirrama Park, 5:30–8:30pm: live music, carols and a visit from Santa on the harbour foreshore.",
+          tip: "Bring a picnic rug and dinner — arrive early for a good spot on the grass.",
+          url: "https://whatson.cityofsydney.nsw.gov.au/events/pyrmont-christmas-concert"
+        },
         {
           id: "surry-hills-fair", name: "Surry Hills Christmas Fair",
           img: "DATAIMG:01", alt: "Costumed performers entertaining the crowd at the Surry Hills Christmas Fair on Crown Street",
@@ -275,6 +285,16 @@
           url: "https://www.myer.com.au/content/santaland-instore-experiences"
         },
         {
+          id: "digipark", name: "DigiPark: The Great Christmas Rescue", isNew: true,
+          img: "DATAIMG:35", alt: "A child helping an elf fix Santa's time machine at DigiPark's Christmas Rescue",
+          place: "Westfield Sydney, Sydney CBD", drive: "~12 min drive",
+          start: "2026-12-04", end: "2026-12-27", datesLabel: "4 – 27 Dec",
+          cost: "~$123 family · under-4s free",
+          desc: "Santa's time machine has broken — kids join the rescue mission through 17 immersive rooms on Level 5 of Westfield Sydney. The experience runs about 90 minutes, Thu–Sun 10am–8pm.",
+          tip: "Child 4–12 $35.10, adult $44.10, under-4s free — so it's 2 adults + the almost-5. Book a session time ahead.",
+          url: "https://digipark.com.au/"
+        },
+        {
           id: "kite-choir", name: "Make a Kite & Kite Choir",
           img: "DATAIMG:08", alt: "Children decorating handmade paper kites at a craft workshop table",
           place: "Sydney Opera House", drive: "~15 min drive",
@@ -343,6 +363,16 @@
           desc: "Meet Patagotitan — almost 38 metres long and one of the largest dinosaurs ever found — among 16 skeleton casts and rare fossils from Argentina. General museum entry stays free; this is the ticketed blockbuster.",
           tip: "Book ahead and save ($29/$20 on the day). Under-3s free. A low-sensory session runs Sat 5 Dec, 8–9:30am. Allow 45–60 minutes.",
           url: "https://www.ellaslist.com.au/sydney/events/dinosaurs-of-patagonia"
+        },
+        {
+          id: "murakami", name: "Takashi Murakami: When the Mountain Is High, the Moon Rises Higher", isNew: true,
+          img: "DATAIMG:36", alt: "Giant colourful smiling flowers covering the walls of a Takashi Murakami exhibition",
+          place: "Art Gallery of NSW, The Domain", drive: "~12 min drive",
+          start: "2026-12-05", end: "2027-07-18", datesLabel: "5 Dec – 18 Jul",
+          cost: "$90 weekday / $94 weekend · under-12s free",
+          desc: "Over 150 works by Takashi Murakami — giant smiling flowers, dragons and monsters in super-bright colours, made to wow kids. Open daily 10am–5pm at the Art Gallery of NSW.",
+          tip: "Both kids go free (under-12s free); adults $45 weekday / $47 weekend. A long run to Jul 2027, so no rush — weekday mornings will be quietest.",
+          url: "https://www.artgallery.nsw.gov.au/whats-on/exhibitions/takashi-murakami/"
         },
         {
           id: "licence-to-spy", name: "Top Secret: Licence to Spy",
@@ -670,8 +700,7 @@
 
       render();
     </script>
-  
-<script>
+  <script>
 document.querySelectorAll('img').forEach(async (img)=>{
   const m=(img.getAttribute('src')||'').match(/^DATAIMG:(\d+)$/);
   if(!m) return;
