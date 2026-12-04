@@ -122,6 +122,9 @@
       }
       .chip.dates { background: var(--sun-bg); color: var(--sun); }
       .chip.keen-chip { background: var(--accent); color: var(--accent-ink); }
+      .chip.notkeen-chip { background: var(--chip-bg); color: var(--ink-soft); border: 1px solid var(--line); }
+      .keen-count { margin: 8px 2px 0; font-size: .88rem; color: var(--ink-soft); text-align: center; }
+      .keen-count strong { color: var(--accent); font-weight: 700; }
       .chip.new-chip { background: var(--sun-bg); color: var(--sun); }
       .card p { margin: 0; font-size: .93rem; }
       .card .tip { color: var(--ink-soft); font-size: .86rem; }
@@ -141,6 +144,9 @@
         background: var(--surface); color: var(--ink); padding: 6px 2px;
       }
       .triage button.on-keen { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .triage button.on-notkeen { background: var(--chip-bg); border-color: var(--ink-soft); color: var(--ink-soft); }
+      .card.is-notkeen { opacity: .62; }
+      .card.is-notkeen img { filter: saturate(.55); }
       .triage button:active { transform: translateY(1px); }
 
       /* Done section */
@@ -184,8 +190,8 @@
   <body>
     <main id="top">
       <section class="whats-new" aria-label="What's new">
-        <strong>What's new · Thu 3 Dec 2026</strong>
-        <p>New: Dinosaur Valley at Scenic World, and messy play split out as its own place.</p>
+        <strong>What's new · Fri 4 Dec 2026</strong>
+        <p>New: DigiPark's Space Adventure in January, Christmas concerts, trails and shows — plus Sydney Action Park for summer water days.</p>
       </section>
 
       <div class="search-wrap">
@@ -201,18 +207,19 @@
           <button type="button" id="btn-events" aria-pressed="true">Events &amp; coming up <span class="count" id="count-events"></span></button>
           <button type="button" id="btn-always" aria-pressed="false">Always there <span class="count" id="count-always"></span></button>
         </div>
+        <p class="keen-count" id="keen-count" aria-live="polite">★ 0 Keen</p>
       </div>
 
       <section id="view-events">
-        <p class="list-note">One-off and seasonal things, soonest to finish first. Tap <strong>Keen</strong> to pin a favourite to the top, <strong>Done</strong> once you've been, or <strong>Not for us</strong> to take it off the list.</p>
+        <p class="list-note">One-off and seasonal things, soonest to finish first. Tap <strong>Keen</strong> to pin a favourite to the top, <strong>Done</strong> once you've been, or <strong>Not keen</strong> to push it to the bottom.</p>
         <div class="grid" id="grid-events"></div>
-        <p class="empty" id="empty-events" hidden>Nothing left here — everything's been done or removed.</p>
+        <p class="empty" id="empty-events" hidden>Nothing left here — everything's been done.</p>
       </section>
 
       <section id="view-always" hidden>
         <p class="list-note">Places that are there whenever you are, closest drive first. Costs are for 2 adults + the kids (almost 5 and almost 2); drive times are approximate from Alexandria.</p>
         <div class="grid" id="grid-always"></div>
-        <p class="empty" id="empty-always" hidden>Nothing left here — everything's been done or removed.</p>
+        <p class="empty" id="empty-always" hidden>Nothing left here — everything's been done.</p>
       </section>
 
       <section id="done-section" hidden>
@@ -222,7 +229,7 @@
       </section>
 
       <footer>
-        <p>Prices and details checked 3 December 2026 — check the linked page before you go, as times and prices change. Ferry trips are Opal fare; drive times are off-peak estimates from Alexandria, Sydney.</p>
+        <p>Prices and details checked 4 December 2026 — check the linked page before you go, as times and prices change. Ferry trips are Opal fare; drive times are off-peak estimates from Alexandria, Sydney.</p>
         <p>Not on the list on purpose: SEA LIFE Aquarium and Taronga Zoo (you know those), and Powerhouse Museum Ultimo, which is closed for renovation.</p>
       </footer>
     </main>
@@ -235,7 +242,7 @@
 
       var EVENTS = [
         {
-          id: "pyrmont-concert", name: "Pyrmont Christmas Concert", isNew: true,
+          id: "pyrmont-concert", name: "Pyrmont Christmas Concert",
           img: "DATAIMG:34", alt: "Pirrama Park in Pyrmont, with its playground, lawns and harbour foreshore",
           place: "Pirrama Park, Pyrmont", drive: "~10 min drive",
           start: "2026-12-06", end: "2026-12-06", datesLabel: "Sun 6 Dec only",
@@ -255,6 +262,16 @@
           url: "https://whatson.cityofsydney.nsw.gov.au/programs/sydney-christmas"
         },
         {
+          id: "alexandria-concert", name: "Alexandria Christmas Concert", isNew: true,
+          img: "DATAIMG:39", alt: "Families on picnic rugs watching a live band on stage at an outdoor Christmas carols concert at dusk",
+          place: "Alexandria Park, Alexandria", drive: "~5 min drive",
+          start: "2026-12-13", end: "2026-12-13", datesLabel: "Sun 13 Dec only",
+          cost: "Free",
+          desc: "Free outdoor Christmas concert in the local park, 5:30–8:30pm: The Mik Maks and Monski Mouse for the little ones, plus live music, kids' craft, circus games and Santa's arrival.",
+          tip: "The closest one to home — walk over with a picnic rug. The Mik Maks are on at 6:15pm, Monski Mouse at 6:45pm; Santa photos are a $5 donation to Variety.",
+          url: "https://whatson.cityofsydney.nsw.gov.au/events/alexandria-christmas-concert"
+        },
+        {
           id: "wiggles", name: "The Wiggles — Sparkle! Big Show",
           img: "DATAIMG:02", alt: "The Wiggles performing live on an arena stage with Dorothy the Dinosaur and confetti falling",
           place: "Afterpay Arena, Sydney Olympic Park", drive: "~25 min drive",
@@ -265,6 +282,46 @@
           url: "https://thewiggles.com/pages/the-wiggles-sparkle-big-show"
         },
         {
+          id: "darling-harbour-festival", name: "Darling Harbour Christmas Festival", isNew: true,
+          img: "DATAIMG:40", alt: "Santa leaning over a barrier to greet excited kids at the Darling Harbour Christmas festival, with performers on stage behind",
+          place: "Tumbalong Park, Darling Harbour", drive: "~12 min drive",
+          start: "2026-12-19", end: "2026-12-19", datesLabel: "Sat 19 Dec only",
+          cost: "Free",
+          desc: "Free family Christmas festival at Tumbalong Park: live kids' entertainment from Whistle & Trick and Diver City, a kids' dance party, games, Christmas crafts, face painting, letters to Santa and Santa's arrival.",
+          tip: "Whistle & Trick is aimed at under-5s and Diver City at ages 5–10, so both kids get a set. Pair it with the Tumbalong playground and water play.",
+          url: "https://www.darlingharbour.com/whats-on/events/christmas-festival"
+        },
+        {
+          id: "messy-nature-play", name: "A Merry Messy Nature Play", isNew: true,
+          img: "DATAIMG:41", alt: "Young children mixing and splashing bright green slime in a big tub outdoors",
+          place: "Ku-ring-gai Wildflower Garden, St Ives", drive: "~35 min drive",
+          start: "2026-12-19", end: "2026-12-19", datesLabel: "Sat 19 Dec only, 10–11:30am",
+          cost: "$70 for both kids · 1 parent free",
+          desc: "A Christmas messy-play session in the bush for ages 1–6: slime, snow, scooping, pouring and festive sensory stations — hands-on fun for both kids, and the mess stays out of your kitchen.",
+          tip: "$35 per child with one parent/carer free. Book ahead — these sessions sell out.",
+          url: "https://www.krg.nsw.gov.au/Things-to-do/Whats-on/A-merry-messy-Nature-Play-19Dec"
+        },
+        {
+          id: "winnie-pooh", name: "Winnie-the-Pooh's 100th birthday party!", isNew: true,
+          img: "DATAIMG:42", alt: "Performers and puppets as Winnie the Pooh, Tigger, Eeyore and Piglet posing together on stage",
+          place: "Royal Botanic Garden, Sydney CBD", drive: "~12 min drive",
+          start: "2026-12-12", end: "2026-12-20", datesLabel: "Sat 12, Fri 18, Sat 19 & Sun 20 Dec",
+          cost: "$25 pp · check under-2s",
+          desc: "A gentle children's theatre show in the Garden's Amphitheatre to celebrate Pooh's 100th birthday: story, songs, puppetry and games with Pooh, Piglet, Tigger and friends. Made to include neurodiverse children.",
+          tip: "Sessions 10am–2pm — bring a picnic for the lawns afterwards. Tickets are $25 each; check whether the almost-2 needs one.",
+          url: "https://whatson.cityofsydney.nsw.gov.au/events/winnie-the-poohs-100th-birthday-party"
+        },
+        {
+          id: "aco-nutcracker", name: "ACO Families: The Nutcracker", isNew: true,
+          img: "DATAIMG:43", alt: "A young dancer in a white costume holding a nutcracker doll aloft in front of a live orchestra",
+          place: "The Neilson, Walsh Bay", drive: "~15 min drive",
+          start: "2026-12-12", end: "2026-12-21", datesLabel: "12 – 21 Dec",
+          cost: "~$168 family",
+          desc: "The Australian Chamber Orchestra's 35-minute Nutcracker for ages 3–8: Tchaikovsky played live by a quintet, with dance and narration as Clara befriends the Nutcracker. Free creative play and festive crafts in the foyers.",
+          tip: "Most weekend sessions are sold out — the Mon 14 Dec 12pm relaxed performance has the best availability. $42 per person aged 2+, babies-in-arms free.",
+          url: "https://www.aco.com.au/whats-on/2026/the-nutcracker"
+        },
+        {
           id: "cranky-bear", name: "The Very Cranky Bear",
           img: "DATAIMG:03", alt: "The Very Cranky Bear — a big grumpy bear with his paws on his hips",
           place: "Playhouse, Sydney Opera House", drive: "~15 min drive",
@@ -273,6 +330,16 @@
           desc: "Nick Bland's picture book as a kids' musical: Bear just wants to sleep, but Moose, Lion, Zebra and Sheep have other ideas. Songs, silliness and one very cranky bear.",
           tip: "Short daytime shows built for preschoolers — a good first theatre trip for both kids.",
           url: "https://www.sydneyoperahouse.com/kids-families"
+        },
+        {
+          id: "christmas-trail", name: "Christmas Trail in the Garden", isNew: true,
+          img: "DATAIMG:44", alt: "Families walking a sunlit bush trail through the Ku-ring-gai Wildflower Garden",
+          place: "Ku-ring-gai Wildflower Garden, St Ives", drive: "~35 min drive",
+          start: "2026-12-05", end: "2026-12-23", datesLabel: "5 – 23 Dec",
+          cost: "Free",
+          desc: "A festive bushland trail for ages 2–12: a Christmas scavenger hunt spotting Santa's friends and cheeky elves, a Santa Station to write and post a letter to Santa, and a colouring competition. Set in 154 hectares of sandstone bushland.",
+          tip: "Free entry — pack a picnic and explore the wildflower trails after the hunt. The trail runs 10am–4pm daily.",
+          url: "https://www.krg.nsw.gov.au/Things-to-do/Whats-on/Christmas-trail-in-the-garden-2026"
         },
         {
           id: "martin-place-markets", name: "Martin Place Christmas Markets",
@@ -295,6 +362,16 @@
           url: "https://sydney.life/things-to-do/christmas-markets-in-sydney"
         },
         {
+          id: "wundrful-christmas", name: "Wundrful World of Christmas", isNew: true,
+          img: "DATAIMG:45", alt: "Children gathered around Santa Claus in his cosy, toy-filled North Pole workshop",
+          place: "Wundr Store, 31 Market Street, Sydney CBD", drive: "~12 min drive",
+          start: "2026-11-06", end: "2026-12-24", datesLabel: "6 Nov – 24 Dec",
+          cost: "~$95 family · under-3s free",
+          desc: "A 50-minute mixed-reality walk-through to the North Pole: a simulated journey from Sydney, a snowy Enchanted Forest, the Elves' Workshop and a personal meeting with Santa. Designed for ages 3–8.",
+          tip: "Final season at this venue, so book soon — remaining December dates are filling. Family pass $31.50 per person at peak ($27.50 off-peak); under-3s free.",
+          url: "https://www.wundr.live/sydney"
+        },
+        {
           id: "cathedral-christmas", name: "Christmas at the Cathedral",
           img: "DATAIMG:06", alt: "St Mary's Cathedral lit up with colourful Christmas light projections at night",
           place: "St Mary's Cathedral, Sydney CBD", drive: "~12 min drive",
@@ -315,7 +392,7 @@
           url: "https://www.myer.com.au/content/santaland-instore-experiences"
         },
         {
-          id: "digipark", name: "DigiPark: The Great Christmas Rescue", isNew: true,
+          id: "digipark", name: "DigiPark: The Great Christmas Rescue",
           img: "DATAIMG:35", alt: "A child helping an elf fix Santa's time machine at DigiPark's Christmas Rescue",
           place: "Westfield Sydney, Sydney CBD", drive: "~12 min drive",
           start: "2026-12-04", end: "2026-12-27", datesLabel: "4 – 27 Dec",
@@ -343,6 +420,26 @@
           desc: "A space-themed kids' show at the Playhouse — rockets, planets and a mission out among the stars, made for young audiences.",
           tip: "The obvious pick for the space fan. Daytime sessions; pair it with the Opera House steps and a harbour picnic.",
           url: "https://www.sydneyoperahouse.com/kids-families"
+        },
+        {
+          id: "dino-world-live", name: "Dinosaur World Live", isNew: true,
+          img: "DATAIMG:46", alt: "A huge lifelike dinosaur puppet looming over its puppeteers on a theatre stage",
+          place: "The Concourse, Chatswood", drive: "~25 min drive",
+          start: "2027-01-15", end: "2027-01-17", datesLabel: "15 – 17 Jan",
+          cost: "From $64.90 pp",
+          desc: "Olivier Award-winning interactive dinosaur show: lifelike T. rex, Triceratops and Giraffatitan puppets live on stage, with a dinosaur meet-and-greet after the 55-minute show. Recommended for ages 3+.",
+          tip: "Sessions 10am, 12:30pm and 3pm daily. Check whether the almost-2 needs a ticket — pricing lists from $64.90 per person.",
+          url: "https://dinosaurworldlive.au/"
+        },
+        {
+          id: "digipark-space", name: "DigiPark: Space Adventure", isNew: true,
+          img: "DATAIMG:47", alt: "Children standing on glowing islands inside a star-filled immersive galaxy room",
+          place: "Westfield Sydney, Sydney CBD", drive: "~12 min drive",
+          start: "2027-01-04", end: "2027-01-27", datesLabel: "From 4 Jan · Jan school holidays",
+          cost: "~$123 family · under-4s free",
+          desc: "DigiPark launches into space for January: glowing planets, mirrored galaxies and a tunnel of stars in a brand-new space-themed adventure across its immersive rooms on Level 5 of Westfield Sydney.",
+          tip: "The space pick for the oldest — same pricing as the Christmas Rescue: adult $44.10, child 4–12 $35.10, under-4s free. Runs through the January school holidays; check the site for the last day.",
+          url: "https://digipark.com.au/"
         },
         {
           id: "olympic-park-sport", name: "Sydney Olympic Park Holiday Sport",
@@ -375,7 +472,7 @@
           url: "https://www.darlingharbour.com/whats-on/events/summer-at-the-sea-museum"
         },
         {
-          id: "dinosaur-valley", name: "Dinosaur Valley", isNew: true,
+          id: "dinosaur-valley", name: "Dinosaur Valley",
           img: "DATAIMG:37", alt: "A life-sized dinosaur among the ferns and trees of the rainforest at Dinosaur Valley, Scenic World",
           place: "Scenic World, Katoomba", drive: "~1 hr 45 min drive",
           start: "2026-09-26", end: "2027-01-31", datesLabel: "26 Sep – 31 Jan",
@@ -405,7 +502,7 @@
           url: "https://www.ellaslist.com.au/sydney/events/dinosaurs-of-patagonia"
         },
         {
-          id: "murakami", name: "Takashi Murakami: When the Mountain Is High, the Moon Rises Higher", isNew: true,
+          id: "murakami", name: "Takashi Murakami: When the Mountain Is High, the Moon Rises Higher",
           img: "DATAIMG:36", alt: "Giant colourful smiling flowers covering the walls of a Takashi Murakami exhibition",
           place: "Art Gallery of NSW, The Domain", drive: "~12 min drive",
           start: "2026-12-05", end: "2027-07-18", datesLabel: "5 Dec – 18 Jul",
@@ -428,7 +525,7 @@
 
       var PLACES = [
         {
-          id: "gunyama", name: "Gunyama Park Aquatic & Recreation Centre", isNew: true,
+          id: "gunyama", name: "Gunyama Park Aquatic & Recreation Centre",
           img: "DATAIMG:16", alt: "The indoor aqua play area at Gunyama Park, with a wide yellow slide and tipping bucket",
           place: "Zetland", drive: "~5 min drive", cost: "Family $22.80 · under-3s free",
           desc: "The water park with the slide: an indoor aqua play zone with a double-wide slide (a parent can ride down with a bub), a smaller tot slide, spray arches and a mega tipping bucket — plus a 50m outdoor pool set in a beach-entry pool for paddling.",
@@ -436,7 +533,7 @@
           url: "https://www.cityofsydney.nsw.gov.au/pools/gunyama-park-aquatic-recreation-centre"
         },
         {
-          id: "observatory", name: "Sydney Observatory", isNew: true,
+          id: "observatory", name: "Sydney Observatory",
           img: "DATAIMG:17", alt: "The Sydney Observatory telescope dome open at night, with the Harbour Bridge lit up behind it",
           place: "Millers Point", drive: "~15 min drive", cost: "Grounds free · family tour $36 / $24",
           desc: "For the space fan: a heritage observatory above The Rocks with historic telescopes — including Australia's oldest working telescope — planetarium sessions and harbour views. Grounds and exhibitions are free, Thu–Sun 12–7:30pm.",
@@ -501,7 +598,7 @@
           url: "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/nielsen-park"
         },
         {
-          id: "messy-play", name: "Messy play studios", isNew: true,
+          id: "messy-play", name: "Messy play studios",
           img: "DATAIMG:38", alt: "A young child doing messy sensory art play at a studio table covered in paint and mixtures",
           place: "Bondi Junction & Collaroy", drive: "~20–45 min drive", cost: "From $18/child",
           desc: "Dedicated messy and sensory play, so the paint stays out of your kitchen. Play Studio Kids in Bondi Junction has a sandpit, indoor mud kitchen and process art, music and science for ages 4 months–5 years. Explore & Play Studio at Long Reef Surf Club, Collaroy, runs sensory, messy and water play for ages 18 months–5.",
@@ -541,6 +638,14 @@
           desc: "Take the big ferry from Circular Quay (sit upstairs, outside, on the right for the Bridge and Heads), then a flat 15-minute pram walk past Fairy Bower Rockpool to Shelly Beach — a sheltered bay with virtually no surf.",
           tip: "Toddlers can paddle safely at Shelly; the 5-year-old can spot fish in the shallows. Take the slow Freshwater-class ferry, not the fast one. BBQs, toilets and a cafe at the beach.",
           url: "https://www.sydney.com/articles/things-to-do-in-manly-with-kids"
+        },
+        {
+          id: "action-park", name: "Sydney Action Park", isNew: true,
+          img: "DATAIMG:48", alt: "Riders racing down the colourful multi-lane water slides at Sydney Action Park in Prospect",
+          place: "Prospect", drive: "~35 min drive", cost: "~$242 family online · under-3s free",
+          desc: "Sydney's biggest water park, reopened this season under new owners (formerly Raging Waters): 40+ rides and attractions, a wave pool, lazy river and a dedicated Little Rippers zone for little ones. Open 10am–5pm most days through summer.",
+          tip: "Book online to save $10 a head: adults $84, kids 4–12 $74, under-3s free. Tickets are valid on any open date this season, so pick a sunny day. Bring your own food — picnics welcome.",
+          url: "https://sydneyactionpark.com.au/"
         },
         {
           id: "featherdale", name: "Featherdale Sydney Wildlife Park",
@@ -587,10 +692,27 @@
       var ALL = {};
       EVENTS.concat(PLACES).forEach(function (item) { ALL[item.id] = item; });
 
-      /* Triage state lives in memory for this visit only. */
-      var state = {}; /* id -> "keen" | "done" | "no" */
+      /* Triage state is saved on this device only (localStorage — no sync). */
+      var STORAGE_KEY = "fun-things-triage-v1";
+      var state = loadState(); /* id -> "keen" | "done" | "no" */
       var lastRemoved = null;
       var toastTimer = null;
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return {};
+          var parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object") return {};
+          var clean = {};
+          Object.keys(parsed).forEach(function (k) {
+            if (parsed[k] === "keen" || parsed[k] === "done" || parsed[k] === "no") clean[k] = parsed[k];
+          });
+          return clean;
+        } catch (e) { return {}; }
+      }
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
       var searchQuery = "";
       var searchRaw = "";
 
@@ -639,7 +761,7 @@
       }
 
       function buildCard(item, kind) {
-        var card = el("article", "card");
+        var card = el("article", "card" + (state[item.id] === "no" ? " is-notkeen" : ""));
         var img = document.createElement("img");
         img.src = item.img; img.alt = item.alt; img.loading = "lazy";
         card.appendChild(img);
@@ -649,6 +771,7 @@
 
         var meta = el("div", "meta");
         if (state[item.id] === "keen") meta.appendChild(el("span", "chip keen-chip", "★ Keen"));
+        if (state[item.id] === "no") meta.appendChild(el("span", "chip notkeen-chip", "Not keen"));
         if (item.isNew) meta.appendChild(el("span", "chip new-chip", "New"));
         if (kind === "event") {
           var st = eventStatus(item);
@@ -680,9 +803,10 @@
         var doneBtn = el("button", "", state[item.id] === "done" ? "↩ Move back" : "✓ Done");
         doneBtn.type = "button";
         doneBtn.addEventListener("click", function () { setState(item.id, state[item.id] === "done" ? null : "done"); });
-        var noBtn = el("button", "", "✕ Not for us");
+        var noBtn = el("button", state[item.id] === "no" ? "on-notkeen" : "", "Not keen");
         noBtn.type = "button";
-        noBtn.addEventListener("click", function () { setState(item.id, "no"); showToast(item); });
+        noBtn.setAttribute("aria-pressed", state[item.id] === "no" ? "true" : "false");
+        noBtn.addEventListener("click", function () { setState(item.id, state[item.id] === "no" ? null : "no"); });
         triage.appendChild(keenBtn); triage.appendChild(doneBtn); triage.appendChild(noBtn);
         body.appendChild(triage);
 
@@ -690,21 +814,27 @@
         return card;
       }
 
+      function triageRank(item) {
+        if (state[item.id] === "keen") return 0;
+        if (state[item.id] === "no") return 2;
+        return 1;
+      }
       function sortKeenFirst(list) {
-        return list.slice().sort(function (a, b) {
-          var ka = state[a.id] === "keen" ? 0 : 1;
-          var kb = state[b.id] === "keen" ? 0 : 1;
-          return ka - kb;
-        });
+        return list.map(function (item, idx) { return { item: item, idx: idx }; })
+          .sort(function (a, b) {
+            var d = triageRank(a.item) - triageRank(b.item);
+            return d !== 0 ? d : a.idx - b.idx;
+          })
+          .map(function (w) { return w.item; });
       }
 
       function render() {
         var searching = !!searchQuery;
         var events = sortKeenFirst(EVENTS.filter(function (e) {
-          return eventVisible(e) && state[e.id] !== "done" && state[e.id] !== "no" && matchesSearch(e);
+          return eventVisible(e) && state[e.id] !== "done" && matchesSearch(e);
         }));
         var places = sortKeenFirst(PLACES.filter(function (p) {
-          return state[p.id] !== "done" && state[p.id] !== "no" && matchesSearch(p);
+          return state[p.id] !== "done" && matchesSearch(p);
         }));
         var done = EVENTS.concat(PLACES).filter(function (i) { return state[i.id] === "done" && matchesSearch(i); });
 
@@ -718,14 +848,17 @@
           emptyEvents.textContent = "No matches for \u201C" + searchRaw + "\u201D — try a different search or tap Clear.";
           emptyAlways.textContent = "No matches for \u201C" + searchRaw + "\u201D — try a different search or tap Clear.";
         } else {
-          emptyEvents.textContent = "Nothing left here — everything's been done or removed.";
-          emptyAlways.textContent = "Nothing left here — everything's been done or removed.";
+          emptyEvents.textContent = "Nothing left here — everything's been done.";
+          emptyAlways.textContent = "Nothing left here — everything's been done.";
         }
         emptyEvents.hidden = events.length > 0;
         emptyAlways.hidden = places.length > 0;
         document.getElementById("done-section").hidden = done.length === 0;
         document.getElementById("count-events").textContent = "(" + events.length + ")";
         document.getElementById("count-always").textContent = "(" + places.length + ")";
+        var keenTotal = EVENTS.concat(PLACES).filter(function (i) { return state[i.id] === "keen"; }).length;
+        var keenCountEl = document.getElementById("keen-count");
+        if (keenCountEl) keenCountEl.innerHTML = keenTotal === 0 ? "★ 0 Keen" : "★ <strong>" + keenTotal + " Keen</strong>";
       }
       function fill(gridId, items, kind) {
         var grid = document.getElementById(gridId);
@@ -737,6 +870,7 @@
 
       function setState(id, value) {
         if (value === null) delete state[id]; else state[id] = value;
+        saveState();
         render();
       }
 
@@ -793,22 +927,5 @@
 
       render();
     </script>
-    <script>
-document.querySelectorAll('img').forEach(async (img)=>{
-  const m=(img.getAttribute('src')||'').match(/^DATAIMG:(\d+)$/);
-  if(!m) return;
-  const n=m[1];
-  for(const e of ['jpg','png','webp','gif']){
-    try{
-      const r=await fetch(`assets/img-${n}.${e}.b64`);
-      if(!r.ok) continue;
-      const b64=(await r.text()).trim();
-      const mime=e==='jpg'?'image/jpeg':e==='png'?'image/png':e==='webp'?'image/webp':'image/gif';
-      img.src=`data:${mime};base64,${b64}`;
-      break;
-    }catch(_){}
-  }
-});
-</script>
-</body>
+  </body>
 </html>
