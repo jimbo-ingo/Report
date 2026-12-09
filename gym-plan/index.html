@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Our 2-Day Gym Plan</title>
+<style>
+  :root{
+   --bg:#f2f2f7; --card:#ffffff; --text:#111111; --muted:#6e6e73;
+   --hairline:#e5e5ea; --accent:#007aff; --accent-soft:#e8f1ff;
+   --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+   :root{ --bg:#000000; --card:#1c1c1e; --text:#f5f5f7; --muted:#98989d; --hairline:#38383a; --accent:#0a84ff; --accent-soft:#0a2a4d; }
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body{ margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--text); padding:calc(env(safe-area-inset-top,0px) + 20px) 16px calc(env(safe-area-inset-bottom,0px) + 110px); }
+  .wrap{ max-width:640px; margin:0 auto; }
+  h1{ font-size:32px; font-weight:800; letter-spacing:-0.5px; margin:4px 0 2px; }
+  .sub{ color:var(--muted); font-size:15px; margin:0 0 18px; }
+  .seg{ display:flex; background:#e4e4e9; border-radius:999px; padding:3px; margin-bottom:18px; }
+  @media (prefers-color-scheme: dark){ .seg{ background:#2c2c2e; } }
+  .seg button{ flex:1; border:0; background:transparent; color:var(--text); font-size:15px; font-weight:600; padding:9px 0; border-radius:999px; cursor:pointer; font-family:inherit; }
+  .seg button.active{ background:var(--card); box-shadow:0 1px 4px rgba(0,0,0,.18); }
+  .card{ background:var(--card); border-radius:var(--radius); padding:16px; margin-bottom:12px; box-shadow:0 1px 3px rgba(0,0,0,.06); scroll-margin-top:16px; }
+  .card.done{ opacity:.75; }
+  .row{ display:flex; align-items:flex-start; gap:12px; }
+  .num{ flex:0 0 auto; width:26px; height:26px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-size:14px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .main{ flex:1; min-width:0; }
+  .name{ font-size:17px; font-weight:700; letter-spacing:-0.2px; cursor:pointer; }
+  .meta{ color:var(--muted); font-size:14px; margin-top:3px; }
+  .notes{ color:var(--muted); font-size:14px; margin-top:6px; }
+  .video{ display:inline-block; margin-top:8px; color:var(--accent); font-size:14px; font-weight:600; text-decoration:none; }
+  .sets{ display:flex; gap:10px; margin-top:14px; }
+  .set{ width:52px; height:52px; border-radius:50%; border:1.5px solid var(--hairline); background:transparent; color:var(--text); font-size:16px; font-weight:700; cursor:pointer; font-family:inherit; padding:0; }
+  .set.done{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .setcount{ color:var(--muted); font-size:13px; margin-top:8px; }
+  .tips-toggle{ border:0; background:none; color:var(--accent); font-size:14px; font-weight:600; padding:10px 0 0; cursor:pointer; font-family:inherit; }
+  .tips{ display:none; border-top:1px solid var(--hairline); margin-top:12px; padding-top:12px; }
+  .tips.open{ display:block; }
+  .tips ul{ margin:0; padding-left:18px; }
+  .tips li{ font-size:14.5px; line-height:1.5; margin-bottom:6px; }
+  .tips li::marker{ color:var(--accent); }
+  .nextbtn{ display:block; width:100%; margin-top:14px; border:0; background:var(--accent-soft); color:var(--accent); font-size:15px; font-weight:700; padding:11px; border-radius:999px; cursor:pointer; font-family:inherit; }
+  .nav{ position:fixed; left:50%; transform:translateX(-50%); bottom:calc(env(safe-area-inset-bottom,0px) + 16px); width:min(92vw,600px); background:var(--card); border-radius:999px; box-shadow:0 4px 20px rgba(0,0,0,.18); display:flex; align-items:center; gap:8px; padding:8px 10px; z-index:20; }
+  .nav button{ border:0; background:var(--accent-soft); color:var(--accent); font-size:15px; font-weight:700; padding:9px 14px; border-radius:999px; cursor:pointer; font-family:inherit; white-space:nowrap; }
+  .nav button:disabled{ opacity:.35; }
+  .nav .pos{ flex:1; text-align:center; font-size:14px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .rest{ position:fixed; left:50%; transform:translateX(-50%); bottom:calc(env(safe-area-inset-bottom,0px) + 84px); width:min(92vw,600px); background:var(--card); border-radius:999px; box-shadow:0 4px 20px rgba(0,0,0,.18); display:none; align-items:center; gap:10px; padding:10px 14px; z-index:20; }
+  .rest.show{ display:flex; }
+  .rest .t{ flex:1; font-size:15px; font-weight:700; }
+  .rest button{ border:0; background:var(--accent-soft); color:var(--accent); font-size:14px; font-weight:700; padding:8px 12px; border-radius:999px; cursor:pointer; font-family:inherit; }
+  .hidden{ display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="dayTitle">Monday</h1>
+  <p class="sub" id="daySub">Squat + push</p>
+  <div class="seg" role="tablist">
+    <button id="segA" class="active" onclick="showDay('A')">Monday</button>
+    <button id="segB" onclick="showDay('B')">Thursday</button>
+  </div>
+  <div id="listA"></div>
+  <div id="listB" class="hidden"></div>
+</div>
+
+<div class="rest" id="restBar">
+  <span class="t" id="restText">Resting · 2:30</span>
+  <button onclick="addRest(30)">+30s</button>
+  <button onclick="skipRest()">Skip</button>
+</div>
+<div class="nav">
+  <button id="prevBtn" onclick="step(-1)">‹ Prev</button>
+  <span class="pos" id="navPos">1 of 7 · Goblet squat</span>
+  <button id="nextBtn" onclick="step(1)">Next ›</button>
+</div>
+
+<script>
+const PLAN = {
+ A:{ title:"Monday", sub:"Squat + push", ex:[
+  {name:"Goblet squat", sets:"3 × 6–8", rest:"2–3 min", notes:"Heaviest dumbbell or kettlebell you can hold at your chest; sit down between your heels", video:"https://www.muscleandstrength.com/node/48673", tips:["Hold the dumbbell at chest height, one hand under each end, and brace your abs before you descend.","Drop your back pockets straight down towards your heels — down, not back — until your thighs reach parallel.","Drive through the whole foot: big toe, little toe and heel all stay planted, knees tracking over your toes."]},
+  {name:"Dumbbell bench press", sets:"3 × 6–8", rest:"2–3 min", notes:"Shoulder blades pinched, feet planted; lower slowly", video:"https://cdn.muscleandstrength.com/exercises/dumbbell-bench-press.html", tips:["Keep the dumbbells tilted at about 45° so your elbows stay in a comfortable, neutral position.","Lower under control until the handles are about level with your chest, then press back up.","Don't let the dumbbells collide at the top — keep tension on your chest, and squeeze them hard for shoulder stability."]},
+  {name:"One-arm dumbbell row", sets:"3 × 8–10 per arm", rest:"90 s", notes:"Flat back, pull elbow towards your hip", video:"https://www.muscleandstrength.com/exercises/one-arm-dumbbell-row.html", tips:["Hinge forward until your torso is roughly parallel to the floor, back flat.","Start the pull by driving your elbow behind your body while you pinch your shoulder blade in.","Pull until your elbow is at or just past your ribs, then lower slowly under control."]},
+  {name:"Dumbbell walking lunge", sets:"3 × 10 per leg", rest:"90 s", notes:"Long stride, upright torso", video:"https://www.muscleandstrength.com/exercises/dumbbell-walking-lunge.html", tips:["Step forward with a dumbbell in each hand and let both knees bend at the same time.","Descend until your back knee is just off the floor — both legs near 90° at the bottom.","Drive through your front foot to stand fully tall, then step straight through with the other leg."]},
+  {name:"Standing dumbbell curl", sets:"3 × 10–12", rest:"60 s", notes:"Elbows pinned at your sides; no swinging", video:"https://www.muscleandstrength.com/exercises/standing-dumbbell-curl.html", tips:["Start with a slight bend in your elbows so the tension is on your biceps before the first rep.","Keep your elbows locked in at your sides — only your forearms move.","Curl up as far as you can, squeeze hard at the top, then lower slowly without letting the dumbbells touch your body."]},
+  {name:"Dumbbell tricep kickback", sets:"3 × 10–12 per arm", rest:"60 s", notes:"Upper arm tucked to your side; move only at the elbow", video:"https://www.muscleandstrength.com/exercises/tricep-kickback.html", tips:["Rest one knee and hand on the bench, back straight, eyes looking forward.","Tuck your upper arm close to your torso with your elbow bent at 90° — it stays there for the whole set.","Moving only at the elbow, extend the dumbbell behind you until your arm is straight, then lower slowly under control."]},
+  {name:"Finisher: kettlebell circuit", sets:"3 rounds: 15 swings, 10 kettlebell goblet squats, 10 push-ups", rest:"60 s between rounds", notes:"Snap the hips on swings; drop to knees for push-ups if needed", video:"https://www.muscleandstrength.com/exercises/kettlebell-swing", tips:["The swing is a hip hinge, not a squat: hike the bell back between your legs like a football.","Snap your hips forward explosively and let the bell float up — your arms are just straps.","Keep a soft bend in your knees, chin tucked and spine neutral; your toes stay down even as your weight shifts to your heels."]}
+ ]},
+ B:{ title:"Thursday", sub:"Hinge + pull", ex:[
+  {name:"Dumbbell Romanian deadlift", sets:"3 × 6–8", rest:"2–3 min", notes:"Push hips back, flat back, dumbbells close to your legs", video:"https://cdn.muscleandstrength.com/exercises/romanian-deadlift", tips:["Start tall and push your hips back, aiming your back pockets at the top corner of the wall behind you.","Keep the dumbbells grazing your legs on the way down, back neutral — never rounded or over-arched.","Go only as low as your hips can travel back with a flat back, then drive through your whole foot to stand."]},
+  {name:"Standing dumbbell shoulder press", sets:"3 × 6–8", rest:"2 min", notes:"Squeeze glutes, don't lean back", video:"https://www.muscleandstrength.com/exercises/standing-dumbbell-press.html", tips:["Start with the dumbbells at shoulder height, palms facing forward, feet shoulder-width apart.","Press overhead and drive your biceps towards your ears; exhale as you press.","Don't let your head jut forward, and keep a slight bend in your elbows at the top to hold tension on your shoulders."]},
+  {name:"Dumbbell lateral raise", sets:"3 × 10–12", rest:"60 s", notes:"Light dumbbells, slight bend in your elbows; raise to shoulder height only", video:"https://www.muscleandstrength.com/exercises/dumbbell-lateral-raise.html", tips:["Keep the reps slow and controlled — this is an isolation move, so focus on working the muscle, not moving as much weight as possible.","Raise the dumbbells to shoulder height with a neutral grip (palms facing in) and your elbows slightly bent — no higher than shoulder height.","Lower slowly back to the start under control; if your shoulder pinches, tilt your pinkies slightly higher than your thumbs, like pouring out a cup of water."]},
+  {name:"Dumbbell Bulgarian split squat", sets:"3 × 8 per leg", rest:"90 s", notes:"Back foot on a bench, front knee tracks over toes", video:"https://www.muscleandstrength.com/exercises/one-leg-dumbbell-squat-aka-bulgarian-squat.html", tips:["Rest your back foot on a bench at knee height or just below, dumbbells hanging by your sides.","Descend until your back knee touches down directly beneath your hip.","Drive through your front foot to stand: through the heel for more glute, through the ball of the foot for more quad."]},
+  {name:"Farmer's carry", sets:"3 × 30 m", rest:"60 s", notes:"Heavy dumbbells or kettlebells, tall posture, tight core", video:"https://cdn.muscleandstrength.com/exercises/farmers-walk", tips:["Take a deep breath and set your shoulders before you pick the weights up — they'll try to pull your shoulders down.","Shrug up just slightly, enough to offset the pull without hunching.","Walk slowly with a heel-toe pattern, tall and braced, and keep breathing the whole way."]},
+  {name:"Russian twist", sets:"3 × 10–12", rest:"60 s", notes:"Sit tall, lean back slightly, twist from your torso — not just your arms", video:"https://www.muscleandstrength.com/exercises/russian-twist.html", tips:["Sit with your knees bent, lean back to about 45° with a straight back, and lift your feet off the floor if you can balance.","Rotate your whole torso side to side — your chest should turn with your hands, not just your arms swinging.","Move slowly and with control, exhaling as you twist; add a dumbbell or plate at your chest to make it harder."]},
+  {name:"Finisher: kettlebell circuit", sets:"3 rounds: 15 swings, 8 kettlebell thrusters, 10 push-ups", rest:"60 s between rounds", notes:"Keep the pace steady, not frantic", video:"https://www.muscleandstrength.com/exercises/kettlebell-swing", tips:["The swing is a hip hinge, not a squat: hike the bell back between your legs like a football.","Snap your hips forward explosively and let the bell float up — your arms are just straps.","Keep a soft bend in your knees, chin tucked and spine neutral; your toes stay down even as your weight shifts to your heels."]}
+ ]}
+};
+let day='A', idx=0, restLeft=0, restTimer=null, restName='';
+
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function setCount(ex){ const m=ex.sets.match(/^(\d+)/); return m?parseInt(m[1],10):3; }
+
+function render(){
+  for(const d of ['A','B']){
+    const el=document.getElementById('list'+d);
+    el.innerHTML=PLAN[d].ex.map((ex,i)=>{
+      const n=setCount(ex);
+      const circles=Array.from({length:n},(_,k)=>`<button class="set" onclick="tickSet(this,'${d}',${i})" aria-label="Mark set ${k+1} of ${ex.name} done">${k+1}</button>`).join('');
+      const next = i<PLAN[d].ex.length-1 ? PLAN[d].ex[i+1].name : null;
+      return `<div class="card" id="card-${d}-${i}">
+        <div class="row"><div class="num">${i+1}</div><div class="main">
+          <div class="name" onclick="toggleTips('${d}',${i})">${esc(ex.name)}</div>
+          <div class="meta">${esc(ex.sets)} · Rest ${esc(ex.rest)}</div>
+          <div class="notes">${esc(ex.notes)}</div>
+          <a class="video" href="${ex.video}" target="_blank" rel="noopener">▶ Watch the video — Muscle &amp; Strength</a>
+          <div class="sets">${circles}</div>
+          <div class="setcount" id="count-${d}-${i}">0 of ${n} sets</div>
+          <button class="tips-toggle" onclick="toggleTips('${d}',${i})" id="tipsbtn-${d}-${i}">Show form tips</button>
+          <div class="tips" id="tips-${d}-${i}"><ul>${ex.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+          ${next?`<button class="nextbtn" onclick="goTo('${d}',${i+1})">Next: ${esc(next)} ↓</button>`:''}
+        </div></div>
+      </div>`;
+    }).join('');
+  }
+}
+function toggleTips(d,i){
+  const t=document.getElementById('tips-'+d+'-'+i);
+  const b=document.getElementById('tipsbtn-'+d+'-'+i);
+  const open=t.classList.toggle('open');
+  b.textContent=open?'Hide form tips':'Show form tips';
+}
+function restSeconds(ex){
+  const r=ex.rest;
+  if(/2–3 min/.test(r)) return 150;
+  if(/2 min/.test(r)) return 120;
+  if(/90 s/.test(r)) return 90;
+  return 60;
+}
+function tickSet(btn,d,i){
+  const card=btn.closest('.card');
+  const done=btn.classList.toggle('done');
+  btn.textContent=done?'✓':(Array.from(card.querySelectorAll('.set')).indexOf(btn)+1);
+  const sets=card.querySelectorAll('.set');
+  const n=Array.from(sets).filter(s=>s.classList.contains('done')).length;
+  document.getElementById('count-'+d+'-'+i).textContent=n+' of '+sets.length+' sets';
+  card.classList.toggle('done', n===sets.length);
+  if(done) startRest(PLAN[d].ex[i]);
+}
+function fmt(s){ return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+function startRest(ex){
+  clearInterval(restTimer);
+  restLeft=restSeconds(ex); restName=ex.name;
+  document.getElementById('restBar').classList.add('show');
+  tickRest();
+  restTimer=setInterval(()=>{ restLeft--; if(restLeft<=0){ clearInterval(restTimer); document.getElementById('restText').textContent='Rest done — '+restName; if(navigator.vibrate) navigator.vibrate(200); setTimeout(skipRest,4000); return; } tickRest(); },1000);
+}
+function tickRest(){ document.getElementById('restText').textContent='Resting after '+restName+' · '+fmt(restLeft)+' left'; }
+function addRest(s){ restLeft+=s; tickRest(); }
+function skipRest(){ clearInterval(restTimer); document.getElementById('restBar').classList.remove('show'); }
+function showDay(d){
+  day=d; idx=0;
+  document.getElementById('segA').classList.toggle('active',d==='A');
+  document.getElementById('segB').classList.toggle('active',d==='B');
+  document.getElementById('listA').classList.toggle('hidden',d!=='A');
+  document.getElementById('listB').classList.toggle('hidden',d!=='B');
+  document.getElementById('dayTitle').textContent=PLAN[d].title;
+  document.getElementById('daySub').textContent=PLAN[d].sub;
+  window.scrollTo({top:0});
+  updateNav();
+}
+function goTo(d,i){
+  if(d!==day) showDay(d);
+  idx=i;
+  document.getElementById('card-'+d+'-'+i).scrollIntoView({behavior:'smooth',block:'start'});
+  updateNav();
+}
+function step(dir){
+  const n=PLAN[day].ex.length;
+  idx=Math.max(0,Math.min(n-1,idx+dir));
+  document.getElementById('card-'+day+'-'+idx).scrollIntoView({behavior:'smooth',block:'start'});
+  updateNav();
+}
+function updateNav(){
+  const ex=PLAN[day].ex;
+  document.getElementById('navPos').textContent=(idx+1)+' of '+ex.length+' · '+ex[idx].name;
+  document.getElementById('prevBtn').disabled=idx===0;
+  document.getElementById('nextBtn').disabled=idx===ex.length-1;
+}
+render(); updateNav();
+</script>
+</body>
+</html>
