@@ -190,8 +190,8 @@
   <body>
     <main id="top">
       <section class="whats-new" aria-label="What's new">
-        <strong>What's new · Sat 12 Dec 2026</strong>
-        <p>New: free Spark in the Park for under-5s, glow-in-the-dark art in Liverpool, a Torres Strait Islander family show, the free Yard at Barangaroo, and a heritage train to Kiama.</p>
+        <strong>What's new · Mon 14 Dec 2026</strong>
+        <p>New: Seaside Strollers for the youngest in January, and the free Australia Day Mega Kidz Zone on 26 Jan.</p>
       </section>
 
       <div class="search-wrap">
@@ -602,6 +602,16 @@
           url: "https://www.sydneyfestival.org.au/"
         },
         {
+          id: "australia-day-mega-kidz-zone", name: "Australia Day Mega Kidz Zone", isNew: true,
+          img: "DATAIMG:81", alt: "Two young girls smiling in front of a colourful inflatable play structure at the Australia Day Mega Kidz Zone",
+          place: "Overseas Passenger Terminal precinct, Circular Quay, Sydney CBD", drive: "~15 min drive",
+          start: "2027-01-26", end: "2027-01-26", datesLabel: "Tue 26 Jan only · 10:30am–4pm",
+          cost: "Free",
+          desc: "A giant interactive playground with free activities, games and entertainment for children of all ages, plus wheelchair basketball, a DJ and roaming street performers from 11am–3pm. Food trucks are nearby.",
+          tip: "Suitable for both kids, though it will be busy — go early.",
+          url: "https://www.australiaday.com.au/whats-on/mega-kidz-zone"
+        },
+        {
           id: "digipark-space", name: "DigiPark: Space Adventure", isNew: true,
           img: "DATAIMG:47", alt: "Children standing on glowing islands inside a star-filled immersive galaxy room",
           place: "Westfield Sydney, Sydney CBD", drive: "~12 min drive",
@@ -620,6 +630,16 @@
           desc: "School-holiday multi-sport camps for ages 5–12 across the Park's venues — basketball, soccer, gymnastics, judo and more, in half- and full-day programs.",
           tip: "Ages 5–12, so this one is just for the almost-5. Camps book out — pick dates early.",
           url: "https://www.sydneyolympicpark.nsw.gov.au/things-to-see-and-do?field_type_target_id%5B716%5D=716"
+        },
+        {
+          id: "seaside-strollers", name: "Seaside Strollers", isNew: true,
+          img: "DATAIMG:82", alt: "A parent holding a baby watching bubbles float in front of a shimmering blue backdrop at Seaside Strollers",
+          place: "Australian National Maritime Museum, Darling Harbour", drive: "~10 min drive",
+          start: "2027-01-06", end: "2027-01-29", datesLabel: "Wednesdays & Fridays 6 – 29 Jan · 9–10:30am",
+          cost: "$28 per adult · babies free",
+          desc: "Early access to the Sea Forest exhibition before opening, with papercraft installations, shadow play, bubbles, musical instruments, stories and tactile reef interactives. For 0–24 months only, so it suits the youngest (almost 2), not the almost-5-year-old.",
+          tip: "Exclusive baby access 9–10am. Bookings essential; about $28 for one adult + baby, including a regular beverage and all-day access to indoor exhibitions.",
+          url: "https://www.sea.museum/en/whats-on/events/seaside-strollers"
         },
         {
           id: "mini-mariners", name: "Mini Mariners", isNew: true,
@@ -1111,7 +1131,7 @@
 
       render();
     </script>
-    <script>
+  <script>
 document.querySelectorAll('img').forEach(async (img)=>{
   const m=(img.getAttribute('src')||'').match(/^DATAIMG:(\d+)$/);
   if(!m) return;
@@ -1128,5 +1148,5 @@ document.querySelectorAll('img').forEach(async (img)=>{
   }
 });
 </script>
-  </body>
+</body>
 </html>
