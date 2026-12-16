@@ -190,8 +190,8 @@
   <body>
     <main id="top">
       <section class="whats-new" aria-label="What's new">
-        <strong>What's new · Mon 14 Dec 2026</strong>
-        <p>New: Seaside Strollers for the youngest in January, and the free Australia Day Mega Kidz Zone on 26 Jan.</p>
+        <strong>What's new · Wed 16 Dec 2026</strong>
+        <p>New: free Gingerbread Lane until 24 Dec, and Plant Explorer scavenger hunt 11–22 Jan.</p>
       </section>
 
       <div class="search-wrap">
@@ -402,6 +402,16 @@
           url: "https://www.wundr.live/sydney"
         },
         {
+          id: "gingerbread-lane", name: "Gingerbread Lane at Darling Quarter", isNew: true,
+          img: "DATAIMG:83", alt: "Santa greeting excited kids at Darling Harbour's Christmas celebrations, with the harbour precinct behind",
+          place: "Civic Connector, Darling Quarter, Darling Harbour, Sydney CBD", drive: "~10 min drive",
+          start: "2026-12-02", end: "2026-12-24", datesLabel: "Until Thu 24 Dec · 10am–8pm (Fri–Sat to 9pm)",
+          cost: "Free",
+          desc: "A free gingerbread village of five themed pods: post a wish list at The North Pole Post, photos at Claus & Crumbs Studio, and the Great Christmas Cookie Quest treasure hunt starting at The Sweet Shoppe. Suits both kids; the Cookie Quest map has a version for ages 3–6 for the almost-5.",
+          tip: "Santa appears Sun 20 Dec 10am–4pm; weekend activities 10am–4pm; closed in wet weather.",
+          url: "https://www.darlingharbour.com/whats-on/events/gingerbread-lane-at-darling-quarter"
+        },
+        {
           id: "cathedral-christmas", name: "Christmas at the Cathedral",
           img: "DATAIMG:6", alt: "St Mary's Cathedral lit up with colourful Christmas light projections at night",
           place: "St Mary's Cathedral, Sydney CBD", drive: "~12 min drive",
@@ -570,6 +580,16 @@
           desc: "A free family workshop with Rooftop Bees at two historic houses: kids suit up in beekeeping gear, peek inside a working hive and learn how bees make honey. Sessions 10:30–11:30am and 12:30–1:30pm.",
           tip: "Free but bookings required. Best for the 5-year-old — the 2-year-old can watch but won't suit up. Vaucluse House on Thu 21 Jan is the closer one.",
           url: "https://mhnsw.au/whats-on/events/school-holiday-activities/"
+        },
+        {
+          id: "plant-explorer", name: "Plant Explorer: A Kids' Scavenger Hunt", isNew: true,
+          img: "DATAIMG:84", alt: "Children exploring the rocks and flowering plants of the Chinese Garden of Friendship, with a pavilion behind them",
+          place: "Chinese Garden of Friendship, Pier Street, Darling Harbour, Sydney CBD", drive: "~10 min drive",
+          start: "2027-01-11", end: "2027-01-22", datesLabel: "Mon 11 – Fri 22 Jan · 11am–1pm daily",
+          cost: "$30 family (2 adults + up to 3 kids) · hunt free with garden entry",
+          desc: "Pick up a scavenger hunt kit at the entrance, follow the footprint trail and solve riddles to reveal the names of 15 fascinating plants, with stickers to place along the way. Riddles suit the almost-5; the almost-2 can enjoy the garden stroll.",
+          tip: "Garden entry is $12 adult / $8 child under 12 if not buying the family ticket.",
+          url: "https://whatson.cityofsydney.nsw.gov.au/events/plant-explorer-a-kids-scavenger-hunt"
         },
         {
           id: "sydney-festival", name: "Sydney Festival 2027: WAVERIDER & Future Fiestas", isNew: true,
@@ -1131,7 +1151,7 @@
 
       render();
     </script>
-  <script>
+    <script>
 document.querySelectorAll('img').forEach(async (img)=>{
   const m=(img.getAttribute('src')||'').match(/^DATAIMG:(\d+)$/);
   if(!m) return;
