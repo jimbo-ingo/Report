@@ -190,8 +190,8 @@
   <body>
     <main id="top">
       <section class="whats-new" aria-label="What's new">
-        <strong>What's new · Wed 16 Dec 2026</strong>
-        <p>New: free Gingerbread Lane until 24 Dec, and Plant Explorer scavenger hunt 11–22 Jan.</p>
+        <strong>What's new · Fri 18 Dec 2026</strong>
+        <p>New: Erko holiday sessions, Extreme Plants at the Botanic Garden, and Monsters of the Sea from 21 Jan.</p>
       </section>
 
       <div class="search-wrap">
@@ -592,6 +592,16 @@
           url: "https://whatson.cityofsydney.nsw.gov.au/events/plant-explorer-a-kids-scavenger-hunt"
         },
         {
+          id: "extreme-plants", name: "Extreme and Extraordinary Plants", isNew: true,
+          img: "DATAIMG:85", alt: "A guide pointing out towering flowering aloes to three children in the Royal Botanic Garden",
+          place: "Royal Botanic Garden, Sydney", drive: "~15 min drive",
+          start: "2027-01-13", end: "2027-01-22", datesLabel: "13, 15, 16, 20 & 22 Jan · 10:30am–12pm",
+          cost: "From $20",
+          desc: "Discover how plants survive deserts, salty shores, flooding plains and freezing alpine areas, then pot your own resilient plant to take home. Recommended for ages 5–12 with an adult — one for the oldest.",
+          tip: "Book ahead; pair it with a picnic and the Wild Play Garden while you're in the Gardens.",
+          url: "https://whatson.cityofsydney.nsw.gov.au/events/extreme-and-extraordinary-plants-at-sydney"
+        },
+        {
           id: "sydney-festival", name: "Sydney Festival 2027: WAVERIDER & Future Fiestas", isNew: true,
           img: "DATAIMG:54", alt: "The giant inflatable WAVERIDER wave at Bondi Pavilion, with its yellow surf report sign in the foreground",
           place: "Bondi Pavilion & Darling Harbour", drive: "~20 min drive",
@@ -620,6 +630,16 @@
           desc: "Sydney Festival's free-entry outdoor gathering space on the harbour: a place to run around, watch performances and grab food, with the festival buzz all around.",
           tip: "Free to wander in — pair it with the Barangaroo foreshore walk and the harbour playground.",
           url: "https://www.sydneyfestival.org.au/"
+        },
+        {
+          id: "erko-school-holidays", name: "The Erko January School Holidays", isNew: true,
+          img: "DATAIMG:86", alt: "The Erko hotel in Erskineville, its art deco brick facade and curved awning above the garden entrance",
+          place: "The Erko, Erskineville", drive: "~7 min drive",
+          start: "2027-01-02", end: "2027-01-26", datesLabel: "Sat 2, 9, 16, 23 & Tue 26 Jan · 11am–1pm",
+          cost: "Check venue for price",
+          desc: "Five hands-on sessions at the local pub: Science Camp (2 Jan), balloon comedy show (9 Jan), grass head making (16 Jan), magic show (23 Jan) and slime making (26 Jan).",
+          tip: "Very local and easy with both kids; stay for family lunch afterwards. Pricing isn't listed online — check with The Erko before you go.",
+          url: "https://eatdrinkplay.com/events/the-erko-school-holidays/"
         },
         {
           id: "australia-day-mega-kidz-zone", name: "Australia Day Mega Kidz Zone", isNew: true,
@@ -740,6 +760,16 @@
           desc: "Meet Patagotitan — almost 38 metres long and one of the largest dinosaurs ever found — among 16 skeleton casts and rare fossils from Argentina. General museum entry stays free; this is the ticketed blockbuster.",
           tip: "Book ahead and save ($29/$20 on the day). Under-3s free. A low-sensory session runs Sat 5 Dec, 8–9:30am. Allow 45–60 minutes.",
           url: "https://www.ellaslist.com.au/sydney/events/dinosaurs-of-patagonia"
+        },
+        {
+          id: "monsters-of-the-sea", name: "Monsters of the Sea", isNew: true,
+          img: "DATAIMG:87", alt: "A life-size animatronic Megalodon lit in blue and purple, suspended above rock formations at the Monsters of the Sea exhibition",
+          place: "Fever Pavilion, Sydney Olympic Park", drive: "~35 min drive",
+          start: "2027-01-21", end: "2027-05-23", datesLabel: "21 Jan – 23 May · closed Mondays",
+          cost: "From $26.90 · under-3s free",
+          desc: "25 life-size animatronic prehistoric sea monsters that move and roar — Megalodon, Mosasaurus and friends — plus fossil replicas and a drawing area. About 60 minutes, indoors. Best for ages 5–13; all ages welcome and pram accessible, so the little one can come too.",
+          tip: "No rush — it runs to 23 May, well past the school holidays. Tue–Fri 10am–5pm, weekends 10am–7pm; book ahead, paid parking on site.",
+          url: "https://monstersofthesea.com/"
         },
         {
           id: "murakami", name: "Takashi Murakami: When the Mountain Is High, the Moon Rises Higher",
@@ -1151,7 +1181,7 @@
 
       render();
     </script>
-    <script>
+  <script>
 document.querySelectorAll('img').forEach(async (img)=>{
   const m=(img.getAttribute('src')||'').match(/^DATAIMG:(\d+)$/);
   if(!m) return;
