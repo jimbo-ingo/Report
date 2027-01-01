@@ -136,6 +136,20 @@
       }
       .more-info:hover { text-decoration: underline; }
 
+      /* Share */
+      .card-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      .card-links { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+      .share-btn {
+        flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
+        appearance: none; cursor: pointer; font: inherit; font-size: .85rem; font-weight: 600;
+        min-height: 38px; border-radius: 999px; border: 1px solid var(--line);
+        background: var(--chip-bg); color: var(--ink); padding: 6px 14px;
+      }
+      .share-btn svg { flex: 0 0 auto; color: var(--accent); }
+      .share-btn:active { transform: translateY(1px); }
+      .share-btn.copied { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .share-btn.copied svg { color: var(--accent-ink); }
+
       /* Triage buttons */
       .triage { display: flex; gap: 6px; border-top: 1px solid var(--line); padding-top: 10px; }
       .triage button {
@@ -1224,6 +1238,62 @@
         return n;
       }
 
+      /* Share one item: native share sheet where available, else copy to clipboard. */
+      function shareText(item, kind) {
+        var lines = [item.name];
+        if (kind === "event" && item.datesLabel) lines.push(item.datesLabel);
+        if (item.place) lines.push(item.place);
+        if (item.cost) lines.push(item.cost);
+        if (item.url) lines.push(item.url);
+        if (item.url2) lines.push(item.url2);
+        return lines.join("\n");
+      }
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            if (document.execCommand("copy")) resolve();
+            else reject(new Error("copy failed"));
+          } catch (e) { reject(e); }
+          document.body.removeChild(ta);
+        });
+      }
+      function shareItem(item, kind, btn) {
+        var text = shareText(item, kind);
+        var payload = { title: item.name, text: text, url: item.url };
+        if (navigator.share && (!navigator.canShare || navigator.canShare(payload))) {
+          navigator.share(payload).catch(function (err) {
+            /* User dismissing the share sheet is not an error — only fall back on real failures. */
+            if (err && err.name === "AbortError") return;
+            copyAndConfirm(text, btn);
+          });
+        } else {
+          copyAndConfirm(text, btn);
+        }
+      }
+      function copyAndConfirm(text, btn) {
+        copyText(text).then(function () {
+          var label = btn.querySelector(".share-label");
+          if (!label || btn.classList.contains("copied")) return;
+          var original = label.textContent;
+          label.textContent = "Copied ✓";
+          btn.classList.add("copied");
+          setTimeout(function () {
+            label.textContent = original;
+            btn.classList.remove("copied");
+          }, 2000);
+        }).catch(function () { /* clipboard unavailable — leave the button as-is */ });
+      }
+
       function buildCard(item, kind) {
         var card = el("article", "card" + (state[item.id] === "no" ? " is-notkeen" : ""));
         var img = document.createElement("img");
@@ -1250,14 +1320,25 @@
         body.appendChild(el("p", "tip", item.tip));
         body.appendChild(el("div", "spacer"));
 
+        var actions = el("div", "card-actions");
+        var links = el("div", "card-links");
         var link = el("a", "more-info", item.urlLabel || "More info & booking →");
         link.href = item.url; link.target = "_blank"; link.rel = "noopener";
-        body.appendChild(link);
+        links.appendChild(link);
         if (item.url2) {
           var link2 = el("a", "more-info", item.url2Label || "More info & booking →");
           link2.href = item.url2; link2.target = "_blank"; link2.rel = "noopener";
-          body.appendChild(link2);
+          links.appendChild(link2);
         }
+        actions.appendChild(links);
+
+        var shareBtn = el("button", "share-btn");
+        shareBtn.type = "button";
+        shareBtn.setAttribute("aria-label", "Share " + item.name);
+        shareBtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13"></path><path d="m7 8 5-5 5 5"></path><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"></path></svg><span class="share-label">Share</span>';
+        shareBtn.addEventListener("click", function () { shareItem(item, kind, shareBtn); });
+        actions.appendChild(shareBtn);
+        body.appendChild(actions);
 
         var triage = el("div", "triage");
         var keenBtn = el("button", state[item.id] === "keen" ? "on-keen" : "", state[item.id] === "keen" ? "★ Keen" : "☆ Keen");
@@ -1391,7 +1472,7 @@
 
       render();
     </script>
-  <script>
+    <script>
 document.querySelectorAll('img').forEach(async (img)=>{
   const m=(img.getAttribute('src')||'').match(/^DATAIMG:(\d+)$/);
   if(!m) return;
@@ -1409,4 +1490,6 @@ document.querySelectorAll('img').forEach(async (img)=>{
 });
 </script>
 </body>
+</html>
+
 </html>
